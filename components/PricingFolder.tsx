@@ -44,7 +44,7 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
       sheets={sheets}
       renderSheet={(_sheet, i) => (tiers[i] ? <PriceDoc tier={tiers[i]} index={i} /> : null)}
       finish="black"
-      tint="#c9a45c"
+      tint="#ffc83a"
       paper="#121212"
       background="#0c0a08"
       openLabel="Open price list"

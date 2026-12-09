@@ -24,6 +24,13 @@ export default function HeroShowcase() {
 
   function onPointerMove(e: PointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType !== "mouse") return;
+    // Over a control, hold the window still so the tab or button under the pointer stays put.
+    const onControl = (e.target as Element).closest?.("button, input, label, a");
+    if (onControl) {
+      px.set(0.5);
+      py.set(0.5);
+      return;
+    }
     const r = e.currentTarget.getBoundingClientRect();
     px.set((e.clientX - r.left) / r.width);
     py.set((e.clientY - r.top) / r.height);
@@ -55,7 +62,7 @@ export default function HeroShowcase() {
       >
         <motion.div className="stage-tilt" style={tiltStyle}>
           <div className="win">
-            <div className="win-bar" style={{ transform: "translateZ(36px)" }}>
+            <div className="win-bar">
               <span className="win-dots" aria-hidden="true">
                 <span className="d d-close" />
                 <span className="d d-min" />
@@ -65,7 +72,7 @@ export default function HeroShowcase() {
               <span className="mock-sample">Sample, not a real business</span>
             </div>
 
-            <div className="win-tabs" role="tablist" aria-label="Sample features" style={{ transform: "translateZ(24px)" }}>
+            <div className="win-tabs" role="tablist" aria-label="Sample features">
               {tabs.map((t, i) => (
                 <button
                   key={t.id}
@@ -97,7 +104,7 @@ export default function HeroShowcase() {
             </div>
           </div>
 
-          <div className="stage-chip" style={{ transform: "translateZ(90px)" }} aria-hidden="true">
+          <div className="stage-chip" aria-hidden="true">
             Tap the tabs to try each sample
           </div>
         </motion.div>

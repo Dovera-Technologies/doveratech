@@ -15,11 +15,12 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Dôvera palette: Espresso, Bronze, Dôvera Gold, Champagne, Ivory */
+/* Dôvera palette: Espresso, Bronze, Bright Gold, Champagne, Ivory */
 :root {
   --espresso: #1f1a15;
   --bronze: #a8762a;
-  --gold: #d9a24b;
+  --gold: #ffc83a;
+  --gold-shine: linear-gradient(135deg, #fff4c2 0%, #ffc83a 42%, #f2a516 78%, #ffd966 100%);
   --champagne: #ecd7a4;
   --ivory: #f7f2e8;
 
@@ -63,7 +64,7 @@ body {
 }
 
 ::selection {
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
 }
 
@@ -200,7 +201,11 @@ ol {
   background-size: 100% 1.5px;
 }
 
-.nav-links a.button,
+.nav-links a.button {
+  background-image: var(--gold-shine);
+  background-size: auto;
+}
+
 .nav-links a.button:hover {
   background-image: none;
 }
@@ -216,7 +221,7 @@ ol {
   font: inherit;
   font-weight: 700;
   text-decoration: none;
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   border: 2px solid var(--signal);
   transition:
@@ -371,7 +376,7 @@ ol {
 }
 
 .mock-site .hero-block {
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   border-radius: 10px;
   padding: 26px 22px;
@@ -445,11 +450,6 @@ ol {
   padding: 24px 12px 44px;
 }
 
-.stage-float,
-.stage-tilt {
-  transform-style: preserve-3d;
-}
-
 .stage-tilt {
   position: relative;
   will-change: transform;
@@ -462,11 +462,10 @@ ol {
   background: var(--panel);
   border: 1px solid var(--rule-on-dark);
   border-radius: 14px;
-  transform-style: preserve-3d;
-  box-shadow: 0 44px 70px -36px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(217, 162, 75, 0.05);
+  box-shadow: 0 44px 70px -36px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 200, 58, 0.06);
 }
 
-/* Title bar: hovering it lights up the three window controls */
+/* Hovering anywhere on the window lights up the three window controls */
 .win-bar {
   display: flex;
   flex-wrap: wrap;
@@ -498,19 +497,19 @@ ol {
   transition: background 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
 
-.win-bar:hover .d-close {
-  background: #d9735a;
-  box-shadow: 0 0 12px rgba(217, 115, 90, 0.55);
+.win:hover .d-close {
+  background: #e8745a;
+  box-shadow: 0 0 12px rgba(232, 116, 90, 0.7);
 }
 
-.win-bar:hover .d-min {
+.win:hover .d-min {
   background: var(--gold);
-  box-shadow: 0 0 12px rgba(217, 162, 75, 0.55);
+  box-shadow: 0 0 12px rgba(255, 200, 58, 0.7);
 }
 
-.win-bar:hover .d-max {
+.win:hover .d-max {
   background: var(--champagne);
-  box-shadow: 0 0 12px rgba(236, 215, 164, 0.5);
+  box-shadow: 0 0 12px rgba(236, 215, 164, 0.6);
 }
 
 .win-url {
@@ -556,7 +555,7 @@ ol {
 }
 
 .win-tab[aria-selected="true"] {
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   font-weight: 700;
 }
@@ -645,7 +644,7 @@ ol {
 
 .bubble.guest {
   justify-self: end;
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   border-bottom-right-radius: 4px;
 }
@@ -702,7 +701,7 @@ ol {
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--signal);
+  background: var(--gold-shine);
   border-color: var(--signal);
   color: var(--ink);
 }
@@ -735,7 +734,7 @@ ol {
   padding: 0 18px;
   border: 0;
   border-radius: 10px;
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   font: inherit;
   font-weight: 700;
@@ -781,7 +780,7 @@ ol {
 .star-btn[aria-pressed="true"] {
   border-color: var(--gold);
   color: var(--gold);
-  background: rgba(217, 162, 75, 0.1);
+  background: rgba(255, 200, 58, 0.1);
 }
 
 .review-text {
@@ -792,9 +791,9 @@ ol {
 
 .reply {
   padding: 14px 16px;
-  border: 1px solid rgba(217, 162, 75, 0.45);
+  border: 1px solid rgba(255, 200, 58, 0.45);
   border-radius: 10px;
-  background: rgba(217, 162, 75, 0.06);
+  background: rgba(255, 200, 58, 0.06);
   animation: rise 500ms var(--ease-out) both;
 }
 
@@ -834,7 +833,7 @@ ol {
 }
 
 .slot[aria-pressed="true"] {
-  background: var(--signal);
+  background: var(--gold-shine);
   border-color: var(--signal);
   color: var(--ink);
   font-weight: 700;
@@ -932,7 +931,7 @@ ol {
 }
 
 .prompt-box:focus-within {
-  border-color: rgba(217, 162, 75, 0.6);
+  border-color: rgba(255, 200, 58, 0.6);
 }
 
 .prompt-box textarea {
@@ -965,7 +964,7 @@ ol {
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   font: inherit;
   font-size: 0.82rem;
@@ -998,9 +997,9 @@ ol {
   display: grid;
   gap: 8px;
   padding: 16px 18px;
-  border: 1px solid rgba(217, 162, 75, 0.45);
+  border: 1px solid rgba(255, 200, 58, 0.45);
   border-radius: 12px;
-  background: rgba(217, 162, 75, 0.06);
+  background: rgba(255, 200, 58, 0.06);
 }
 
 .prompt-result p {
@@ -1025,7 +1024,7 @@ ol {
   font-size: clamp(8px, 4.2cqw, 10px);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #c9a45c;
+  color: #ffc83a;
 }
 
 .pf-name {
@@ -1069,7 +1068,7 @@ ol {
   font-size: 0.78em;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #c9a45c;
+  color: #ffc83a;
 }
 
 @keyframes pf-rise {
@@ -1425,7 +1424,7 @@ ol {
 
 /* Contact band */
 .cta {
-  background: var(--signal);
+  background: var(--gold-shine);
   color: var(--ink);
   padding: var(--space-section) 0;
 }
