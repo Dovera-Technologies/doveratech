@@ -6,6 +6,46 @@ import PricingFolder from "../components/PricingFolder";
 import PromptBox from "../components/PromptBox";
 import Flourish from "../components/Flourish";
 import EnquiryTriage from "../components/EnquiryTriage";
+import OrbitTimeline from "../components/OrbitTimeline";
+
+const orbitSteps = [
+  {
+    title: "Brief",
+    summary: "Tell us about your business. We look at what you have online now and list what is missing.",
+    you: "Send your business name, your Google listing, and your logo and photos if you have them.",
+    we: "Check your current online presence and write down what needs to change.",
+  },
+  {
+    title: "Mockup",
+    summary: "We build a sample site for your business before you commit to anything.",
+    you: "Look over the sample and tell us what you would like changed.",
+    we: "Build the free mockup, so you can see your business on a real page first.",
+  },
+  {
+    title: "Agreement",
+    summary: "We agree the scope in writing. Your written quote confirms the final price before you sign.",
+    you: "Choose a package and sign the quote.",
+    we: "Write up the scope, the pages and the price, and send them for your signature.",
+  },
+  {
+    title: "Build",
+    summary: "We design the pages, write the text if you need it, and set up the contact form.",
+    you: "Answer our questions and send anything we are still missing.",
+    we: "Design and build the site, set up Google Business Profile, and prepare it for review.",
+  },
+  {
+    title: "Review",
+    summary: "You see every page before anything goes live.",
+    you: "Read through each page and send us your changes.",
+    we: "Make the changes you ask for and check the site on phones and computers.",
+  },
+  {
+    title: "Launch",
+    summary: "We launch the site on your domain. You pay the rest at launch, and ongoing care is quoted separately.",
+    you: "Pay the balance at launch.",
+    we: "Put the site live on your domain.",
+  },
+];
 
 const tiers = [
   {
@@ -224,6 +264,19 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="process" className="section orb-section" aria-labelledby="process-title">
+          <div className="wrap">
+            <Flourish />
+            <Reveal>
+              <div className="section-head">
+                <h2 id="process-title">Six stages, one written plan.</h2>
+                <p>Every site follows these stages. Nothing is built until the scope is agreed in writing.</p>
+              </div>
+              <OrbitTimeline steps={orbitSteps} />
             </Reveal>
           </div>
         </section>
