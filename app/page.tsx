@@ -1,4 +1,7 @@
 import { CONTACT_EMAIL, COMPANY_NAME } from "../lib/site";
+import SiteHeader from "../components/SiteHeader";
+import Reveal from "../components/Reveal";
+import ContactForm from "../components/ContactForm";
 
 const tiers = [
   {
@@ -129,41 +132,15 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <header className="site-header">
-        <div className="wrap">
-          <a className="wordmark" href="#top">
-            <img src="/brand/dovera-mark.png" alt="" width={44} height={44} />
-            <span>{COMPANY_NAME}</span>
-          </a>
-          <nav aria-label="Main">
-            <ul className="nav-links">
-              <li>
-                <a href="#how-it-works">How it works</a>
-              </li>
-              <li>
-                <a href="#pricing">Pricing</a>
-              </li>
-              <li>
-                <a href="#add-ons">Add-ons</a>
-              </li>
-              <li>
-                <a href="#why-us">Why us</a>
-              </li>
-              <li>
-                <a href="#questions">Questions</a>
-              </li>
-              <li>
-                <a className="button small" href="#contact">
-                  Get a free mockup
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </header>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-      <main id="top">
+      <SiteHeader />
+
+      <main id="main">
         <section className="hero" aria-labelledby="hero-title">
+          <img className="hero-mark" src="/brand/dovera-mark.png" alt="" aria-hidden="true" />
           <div className="wrap">
             <div>
               <p className="eyebrow">Websites for restaurants and trades</p>
@@ -231,181 +208,200 @@ export default function Home() {
 
         <section id="how-it-works" className="section" aria-labelledby="how-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">How it works</p>
-              <h2 id="how-title">From a name to a live site, in three steps.</h2>
-            </div>
-            <ol className="steps">
-              {steps.map((s, i) => (
-                <li key={s.title}>
-                  <span className="step-num" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">How it works</p>
+                <h2 id="how-title">From a name to a live site, in three steps.</h2>
+              </div>
+              <ol className="steps">
+                {steps.map((s, i) => (
+                  <li key={s.title}>
+                    <span className="step-num" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
           </div>
         </section>
 
         <section id="what-we-build" className="light section" aria-labelledby="what-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">What we build</p>
-              <h2 id="what-title">Sites built around how your customers reach you.</h2>
-              <p>
-                A restaurant needs a menu and a way to order or book. A trade needs a way to get a quote
-                request. Here is what goes into each.
-              </p>
-            </div>
-
-            <div className="split">
-              <div>
-                <h3>Restaurants and cafes</h3>
-                <p className="note">Single-location businesses, from a neighbourhood cafe to a busy kitchen.</p>
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">What we build</p>
+                <h2 id="what-title">Sites built around how your customers reach you.</h2>
+                <p>
+                  A restaurant needs a menu and a way to order or book. A trade needs a way to get a quote
+                  request. Here is what goes into each.
+                </p>
               </div>
-              <ul>
-                <li>Mobile-first menu, hours and location</li>
-                <li>Contact or booking form</li>
-                <li>Google Business Profile set up and linked to the site</li>
-                <li>Online ordering or a quote form (Growth and up)</li>
-                <li>Local search work for your area (Growth and up)</li>
-              </ul>
-            </div>
 
-            <div className="split">
-              <div>
-                <h3>Plumbers, electricians and small crews</h3>
-                <p className="note">Trades that need calls and quote requests from the local area.</p>
+              <div className="split">
+                <div>
+                  <h3>Restaurants and cafes</h3>
+                  <p className="note">Single-location businesses, from a neighbourhood cafe to a busy kitchen.</p>
+                </div>
+                <ul>
+                  <li>Mobile-first menu, hours and location</li>
+                  <li>Contact or booking form</li>
+                  <li>Google Business Profile set up and linked to the site</li>
+                  <li>Online ordering or a quote form (Growth and up)</li>
+                  <li>Local search work for your area (Growth and up)</li>
+                </ul>
               </div>
-              <ul>
-                <li>A page for each service you offer</li>
-                <li>Quote request form that goes straight to your inbox</li>
-                <li>Google Business Profile set up and linked to the site</li>
-                <li>Local search work for your service area (Growth and up)</li>
-                <li>AI phone answering for missed calls (Pro and up)</li>
-              </ul>
-            </div>
+
+              <div className="split">
+                <div>
+                  <h3>Plumbers, electricians and small crews</h3>
+                  <p className="note">Trades that need calls and quote requests from the local area.</p>
+                </div>
+                <ul>
+                  <li>A page for each service you offer</li>
+                  <li>Quote request form that goes straight to your inbox</li>
+                  <li>Google Business Profile set up and linked to the site</li>
+                  <li>Local search work for your service area (Growth and up)</li>
+                  <li>AI phone answering for missed calls (Pro and up)</li>
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         <section id="pricing" className="section" aria-labelledby="pricing-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Pricing</p>
-              <h2 id="pricing-title">Four packages, one-time price.</h2>
-              <p>
-                Prices are in Canadian dollars, plus HST. Your quote confirms the final price before you sign.
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Pricing</p>
+                <h2 id="pricing-title">Four packages, one-time price.</h2>
+                <p>Prices are in Canadian dollars, plus HST. Your quote confirms the final price before you sign.</p>
+              </div>
+              <ul className="tiers">
+                {tiers.map((t) => (
+                  <li key={t.name} className="tier">
+                    <h3>{t.name}</h3>
+                    <p className="tier-price">{t.price}</p>
+                    <p className="tier-text">{t.text}</p>
+                    <p className="tier-fit">
+                      <span>Best for</span>
+                      {t.fit}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="fine">
+                You pay a deposit to start and the rest at launch. Ongoing care and monthly services are quoted
+                separately.
               </p>
-            </div>
-            <ul className="tiers">
-              {tiers.map((t) => (
-                <li key={t.name} className="tier">
-                  <h3>{t.name}</h3>
-                  <p className="tier-price">{t.price}</p>
-                  <p className="tier-text">{t.text}</p>
-                  <p className="tier-fit">
-                    <span>Best for</span>
-                    {t.fit}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p className="fine">
-              You pay a deposit to start and the rest at launch. Ongoing care and monthly services are quoted
-              separately.
-            </p>
+            </Reveal>
           </div>
         </section>
 
         <section id="add-ons" className="light section" aria-labelledby="addons-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Add-ons</p>
-              <h2 id="addons-title">More than the site, when you want it.</h2>
-              <p>Add-ons are priced on their own and quoted with your package.</p>
-            </div>
-            <ul className="addon-list">
-              {addOns.map((a) => (
-                <li key={a.name} className="addon-row">
-                  <div>
-                    <h3>{a.name}</h3>
-                    <p>{a.text}</p>
-                  </div>
-                  <p className="addon-price">{a.price}</p>
-                </li>
-              ))}
-            </ul>
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Add-ons</p>
+                <h2 id="addons-title">More than the site, when you want it.</h2>
+                <p>Add-ons are priced on their own and quoted with your package.</p>
+              </div>
+              <ul className="addon-list">
+                {addOns.map((a) => (
+                  <li key={a.name} className="addon-row">
+                    <div>
+                      <h3>{a.name}</h3>
+                      <p>{a.text}</p>
+                    </div>
+                    <p className="addon-price">{a.price}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
         <section id="why-us" className="section" aria-labelledby="why-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Why us</p>
-              <h2 id="why-title">Why choose Dôvera Technologies.</h2>
-            </div>
-            <ul className="reasons">
-              {reasons.map((r, i) => (
-                <li key={r.title}>
-                  <span className="step-num" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  <h3>{r.title}</h3>
-                  <p>{r.text}</p>
-                </li>
-              ))}
-            </ul>
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Why us</p>
+                <h2 id="why-title">Why choose Dôvera Technologies.</h2>
+              </div>
+              <ul className="reasons">
+                {reasons.map((r, i) => (
+                  <li key={r.title}>
+                    <span className="step-num" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    <h3>{r.title}</h3>
+                    <p>{r.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
         <section id="team" className="light section" aria-labelledby="team-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Who we are</p>
-              <h2 id="team-title">The people behind your site.</h2>
-            </div>
-            <ul className="team">
-              {team.map((m) => (
-                <li key={m.name}>
-                  <span className="monogram" aria-hidden="true">
-                    {m.initials}
-                  </span>
-                  <h3>{m.name}</h3>
-                  <p className="team-role">{m.role}</p>
-                  <p>{m.text}</p>
-                </li>
-              ))}
-            </ul>
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Who we are</p>
+                <h2 id="team-title">The people behind your site.</h2>
+              </div>
+              <ul className="team">
+                {team.map((m) => (
+                  <li key={m.name}>
+                    <span className="monogram" aria-hidden="true">
+                      {m.initials}
+                    </span>
+                    <h3>{m.name}</h3>
+                    <p className="team-role">{m.role}</p>
+                    <p>{m.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
         <section id="questions" className="section" aria-labelledby="faq-title">
           <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">Questions</p>
-              <h2 id="faq-title">Good questions, short answers.</h2>
-            </div>
-            <div className="faq">
-              {faqs.map((f) => (
-                <details key={f.q}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Questions</p>
+                <h2 id="faq-title">Good questions, short answers.</h2>
+              </div>
+              <div className="faq">
+                {faqs.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 
         <section id="contact" className="cta" aria-labelledby="cta-title">
           <div className="wrap">
-            <p className="eyebrow">Contact</p>
-            <h2 id="cta-title">Get a free mockup of your site.</h2>
-            <p>Send us your business name and your Google listing link. We&apos;ll reply with a mockup.</p>
-            <a className="button on-signal" href={`mailto:${CONTACT_EMAIL}?subject=Free%20mockup%20request`}>
-              Email us for a free mockup
-            </a>
+            <Reveal>
+              <div className="contact-grid">
+                <div className="contact-intro">
+                  <p className="eyebrow">Contact</p>
+                  <h2 id="cta-title">Get a free mockup of your site.</h2>
+                  <p>
+                    Tell us a little about your business. We&apos;ll reply with a mockup, and you can decide after
+                    you have seen it.
+                  </p>
+                </div>
+                <ContactForm email={CONTACT_EMAIL} />
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>
