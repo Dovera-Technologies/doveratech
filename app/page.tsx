@@ -2,6 +2,7 @@ import { ASSET_BASE, CONTACT_EMAIL, COMPANY_NAME } from "../lib/site";
 import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
 import ContactForm from "../components/ContactForm";
+import HeroShowcase from "../components/HeroShowcase";
 
 const tiers = [
   {
@@ -129,6 +130,39 @@ const faqs = [
   },
 ];
 
+const aiFeatures = [
+  {
+    title: "AI receptionist",
+    tag: "Add-on: $5,000 setup",
+    text: "Answers the calls you miss and sends the caller the information they asked for, such as hours, the menu or a booking link.",
+  },
+  {
+    title: "Website assistant",
+    tag: "Quoted per project",
+    text: "A chat on your site that answers questions about hours, the menu, parking and bookings, using your own information.",
+  },
+  {
+    title: "Booking requests",
+    tag: "Quoted per project",
+    text: "Requests for a table, a quote or an appointment go to your inbox and calendar, and the guest gets a confirmation.",
+  },
+  {
+    title: "Review replies",
+    tag: "Quoted per project",
+    text: "Drafts a reply to each new review in your voice. You approve every reply before it is posted.",
+  },
+  {
+    title: "Online ordering",
+    tag: "Add-on: $1,500",
+    text: "Orders from your menu with payments connected, sent to the kitchen or to your inbox.",
+  },
+  {
+    title: "Menu and copy drafts",
+    tag: "Add-on: copywriting, $400",
+    text: "Drafts menu descriptions, service pages and quote-request wording for you to edit. You keep the final say.",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -160,48 +194,7 @@ export default function Home() {
             </div>
 
             <figure className="assemble" style={{ margin: 0 }}>
-              <div className="mock-frame">
-                <div className="mock-bar" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <span>sample-restaurant.example</span>
-                  <span className="mock-sample">Sample, not a real business</span>
-                </div>
-                <div className="mock-site">
-                  <header>
-                    <span>Harbour Kitchen</span>
-                    <span style={{ fontWeight: 400, fontSize: "0.9rem" }}>Book a table</span>
-                  </header>
-                  <div className="hero-block">
-                    <strong>Lunch and dinner, six days a week.</strong>
-                    <span style={{ fontSize: "0.95rem" }}>Order online or call to book.</span>
-                  </div>
-                  <div className="menu">
-                    <div>
-                      <span>
-                        Grilled trout
-                        <small>Lemon, herbs, seasonal greens</small>
-                      </span>
-                      <span>$24</span>
-                    </div>
-                    <div>
-                      <span>
-                        Lentil soup
-                        <small>House bread</small>
-                      </span>
-                      <span>$11</span>
-                    </div>
-                    <div>
-                      <span>
-                        Seasonal pie
-                        <small>Ask about today&apos;s flavour</small>
-                      </span>
-                      <span>$9</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <HeroShowcase />
             </figure>
           </div>
         </section>
@@ -319,6 +312,39 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="ai" className="section" aria-labelledby="ai-title">
+          <div className="wrap">
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">AI features</p>
+                <h2 id="ai-title">Things we can add so customers get answers, not voicemail.</h2>
+                <p>
+                  Each one can be added to your site. Some are priced as add-ons, others are quoted with your
+                  package.
+                </p>
+              </div>
+              <ul className="ai-grid">
+                {aiFeatures.map((f) => (
+                  <li key={f.title}>
+                    <span className="ai-tag">{f.tag}</span>
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="ai-foot">
+                AI features use third-party services that carry their own monthly costs. We confirm the exact costs
+                in writing before any work starts.
+              </p>
+              <div className="actions" style={{ marginTop: 28 }}>
+                <a className="button" href="#contact">
+                  Get a free mockup
+                </a>
+              </div>
             </Reveal>
           </div>
         </section>

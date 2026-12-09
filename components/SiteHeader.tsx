@@ -5,6 +5,7 @@ import { ASSET_BASE, COMPANY_NAME } from "../lib/site";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
+  { href: "#ai", label: "AI features" },
   { href: "#pricing", label: "Pricing" },
   { href: "#add-ons", label: "Add-ons" },
   { href: "#why-us", label: "Why us" },
