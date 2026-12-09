@@ -913,6 +913,187 @@ ol {
   max-width: 62ch;
 }
 
+/* Prompt box (adapted from a 21st.dev input) */
+.prompt {
+  margin-top: 36px;
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.prompt-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule-on-dark);
+  border-radius: 14px;
+  background: #17130f;
+  transition: border-color 200ms var(--ease-out);
+}
+
+.prompt-box:focus-within {
+  border-color: rgba(217, 162, 75, 0.6);
+}
+
+.prompt-box textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  border: 0;
+  background: transparent;
+  color: var(--bone);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.prompt-box textarea::placeholder {
+  color: var(--muted-on-dark);
+  opacity: 0.7;
+}
+
+.prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.prompt-pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prompt-pill:focus-visible,
+.prompt-run:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.prompt-run {
+  margin-left: auto;
+}
+
+.prompt-run:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompt-result {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid rgba(217, 162, 75, 0.45);
+  border-radius: 12px;
+  background: rgba(217, 162, 75, 0.06);
+}
+
+.prompt-result p {
+  margin: 0;
+  color: var(--bone);
+}
+
+/* Pricing folder: each tier is a document, sized to the sheet */
+.price-folder {
+  margin-top: 8px;
+}
+
+.pf-doc {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #f1e6c8;
+}
+
+.pf-kicker {
+  margin: 0;
+  font-size: clamp(8px, 4.2cqw, 10px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9a45c;
+}
+
+.pf-name {
+  margin: 1.4cqw 0 0;
+  font-size: clamp(14px, 9.5cqw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: #f6ecd2;
+}
+
+.pf-price {
+  margin: 3cqw 0 0;
+  font-size: clamp(22px, 16cqw, 36px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #e6b865;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-text {
+  margin: 4cqw 0 0;
+  font-size: clamp(10px, 5.9cqw, 13px);
+  line-height: 1.45;
+  color: #cfc3a4;
+}
+
+.pf-fit {
+  margin: auto 0 0;
+  padding-top: 3cqw;
+  border-top: 1px solid rgba(201, 164, 92, 0.35);
+  font-size: clamp(9px, 5.3cqw, 12px);
+  line-height: 1.4;
+  color: #b9ad8e;
+}
+
+.pf-fit span {
+  display: block;
+  margin-bottom: 0.3em;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a45c;
+}
+
+@keyframes pf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* When the folder opens, the prices come up off each document */
+.ffl-open .pf-price {
+  animation: pf-rise 700ms var(--ease-out) 380ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ffl-open .pf-price {
+    animation: none;
+  }
+}
+
 @media (max-width: 960px) {
   .ai-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

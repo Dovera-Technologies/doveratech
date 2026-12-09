@@ -3,6 +3,8 @@ import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
 import ContactForm from "../components/ContactForm";
 import HeroShowcase from "../components/HeroShowcase";
+import PricingFolder from "../components/PricingFolder";
+import PromptBox from "../components/PromptBox";
 
 const tiers = [
   {
@@ -272,16 +274,13 @@ export default function Home() {
                 <h2 id="pricing-title">Four packages, one-time price.</h2>
                 <p>Prices are in Canadian dollars, plus HST. Your quote confirms the final price before you sign.</p>
               </div>
-              <ul className="tiers">
+              <div className="price-folder">
+                <PricingFolder tiers={tiers} />
+              </div>
+              <ul className="sr-only">
                 {tiers.map((t) => (
-                  <li key={t.name} className="tier">
-                    <h3>{t.name}</h3>
-                    <p className="tier-price">{t.price}</p>
-                    <p className="tier-text">{t.text}</p>
-                    <p className="tier-fit">
-                      <span>Best for</span>
-                      {t.fit}
-                    </p>
+                  <li key={t.name}>
+                    {t.name}: {t.price}. {t.text} Best for {t.fit}
                   </li>
                 ))}
               </ul>
@@ -336,6 +335,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <PromptBox />
               <p className="ai-foot">
                 AI features use third-party services that carry their own monthly costs. We confirm the exact costs
                 in writing before any work starts.
