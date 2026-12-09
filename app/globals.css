@@ -1023,74 +1023,309 @@ ol {
   color: var(--bone);
 }
 
-/* Pricing folder: each tier is a document, sized to the sheet */
+/* Price book: a black leather binder that opens on its spine to a two-page spread */
 .price-folder {
   margin-top: 8px;
 }
 
-.pf-doc {
-  height: 100%;
+.pb-scene {
+  --pb-ink: #2b2116;
+  --pb-bronze: #8a6428;
+  position: relative;
+  isolation: isolate;
+  padding: 8px 0 88px;
+  perspective: 1800px;
+}
+
+.pb-dust {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pb-dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: pb-drift 11s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 1s);
+}
+
+@keyframes pb-drift {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0.18;
+    transform: translateY(-28px);
+  }
+}
+
+/* The closed book leans toward the pointer; once open it sits square */
+.pb-tilt {
+  transform: rotateX(var(--pb-rx, 0deg)) rotateY(var(--pb-ry, 0deg));
+  transition: transform 0.7s var(--ease-out);
+}
+
+.pb-open .pb-tilt {
+  transform: none;
+}
+
+.pb-book {
+  --pb-w: min(38vw, 470px);
+  --pb-h: clamp(600px, 80svh, 700px);
+  --pb-spine: var(--pb-w);
+  --pb-shift: calc(var(--pb-w) * -0.5);
+  position: relative;
+  width: calc(var(--pb-w) * 2);
+  height: var(--pb-h);
+  margin: 0 auto;
+  perspective: 2400px;
+  transform: translateX(var(--pb-shift));
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.pb-open .pb-book {
+  --pb-shift: 0px;
+}
+
+.pb-ground {
+  position: absolute;
+  left: calc(var(--pb-spine) + 2%);
+  width: calc(var(--pb-w) * 0.96);
+  bottom: -18px;
+  height: 40px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+  pointer-events: none;
+}
+
+/* the page block showing at the fore-edge of the closed book */
+.pb-block {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: calc(var(--pb-spine) + 4px);
+  width: calc(var(--pb-w) - 10px);
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(90deg, #efe6d1 0 1px, #c9b993 1px 2px, #f3ead7 2px 3px), #e9dfc8;
+  box-shadow: 4px 3px 0 -1px #d8caa8, 8px 5px 0 -2px #b9a77f, 14px 12px 22px -10px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.5s ease;
+}
+
+.pb-open .pb-block {
+  opacity: 0;
+}
+
+/* Pages: the spread. Right page sits under the cover; the left page is laid over the cover's inside once open */
+.pb-pages {
+  position: absolute;
+  inset: 0;
+}
+
+.pb-page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--pb-w);
+  padding: 34px 40px 30px;
   display: flex;
   flex-direction: column;
-  color: #f1e6c8;
+  border-radius: 3px 6px 6px 3px;
+  background: #f5eddb;
+  color: var(--pb-ink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.3s;
+  box-shadow: inset 0 0 0 1px rgba(168, 118, 42, 0.32), 0 34px 60px -30px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
 }
 
-.pf-kicker {
+.pb-page::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(168, 118, 42, 0.42);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.pb-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .34  0 0 0 0 .18  0 0 0 .32 0'/></filter><rect width='180' height='180' filter='url(%23p)'/></svg>");
+}
+
+.pb-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pb-page-l {
+  left: 0;
+  background: linear-gradient(270deg, rgba(92, 62, 24, 0.2), transparent 10%), #f5eddb;
+}
+
+.pb-page-r {
+  left: var(--pb-spine);
+  background: linear-gradient(90deg, rgba(92, 62, 24, 0.2), transparent 10%), #f5eddb;
+}
+
+.pb-page-m {
+  display: none;
+}
+
+.pb-open .pb-page {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.7s ease 0.6s, visibility 0s;
+}
+
+.pb-open .pb-page-l {
+  z-index: 4;
+}
+
+.pb-head {
+  min-height: 116px;
+  margin-bottom: 4px;
+  padding-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(168, 118, 42, 0.38);
+}
+
+.pb-head-title {
   margin: 0;
-  font-size: clamp(8px, 4.2cqw, 10px);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #ffc83a;
-}
-
-.pf-name {
-  margin: 1.4cqw 0 0;
-  font-size: clamp(14px, 9.5cqw, 22px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  color: #f6ecd2;
-}
-
-.pf-price {
-  margin: 3cqw 0 0;
-  font-size: clamp(22px, 16cqw, 36px);
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: calc(var(--pb-w) * 0.1);
   line-height: 1;
-  color: #e6b865;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--pb-ink);
 }
 
-.pf-text {
-  margin: 4cqw 0 0;
-  font-size: clamp(10px, 5.9cqw, 13px);
-  line-height: 1.45;
-  color: #cfc3a4;
+.pb-head-sub {
+  margin: 0.4em 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: calc(var(--pb-w) * 0.04);
+  line-height: 1.2;
+  color: #6b5329;
 }
 
-.pf-fit {
-  margin: auto 0 0;
-  padding-top: 3cqw;
-  border-top: 1px solid rgba(201, 164, 92, 0.35);
-  font-size: clamp(9px, 5.3cqw, 12px);
-  line-height: 1.4;
-  color: #b9ad8e;
-}
-
-.pf-fit span {
-  display: block;
-  margin-bottom: 0.3em;
-  font-size: 0.78em;
-  letter-spacing: 0.14em;
+.pb-head-meta {
+  margin: 0.6em 0 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #ffc83a;
+  color: #7a5a24;
 }
 
-@keyframes pf-rise {
+.pb-cell {
+  padding: 14px 0 12px;
+  border-top: 1px solid rgba(168, 118, 42, 0.32);
+}
+
+.pb-page-l .pb-cell:first-of-type,
+.pb-page-r .pb-cell:first-of-type,
+.pb-page-m .pb-cell:first-of-type {
+  border-top: 0;
+}
+
+.pb-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a5a24;
+}
+
+.pb-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.pb-name,
+.pb-price {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: calc(var(--pb-w) * 0.068);
+  line-height: 1.05;
+}
+
+.pb-name {
+  color: var(--pb-ink);
+}
+
+.pb-price {
+  color: var(--pb-bronze);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pb-text {
+  margin: 6px 0 0;
+  font-size: calc(var(--pb-w) * 0.031);
+  line-height: 1.5;
+  color: #3f3323;
+  text-wrap: pretty;
+}
+
+.pb-more {
+  margin-top: 9px;
+  align-self: flex-start;
+  min-height: 28px;
+  padding: 0 13px;
+  border: 1px solid rgba(138, 100, 40, 0.7);
+  border-radius: 999px;
+  background: transparent;
+  color: #6b4a14;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.pb-more:hover {
+  background: rgba(168, 118, 42, 0.12);
+}
+
+.pb-more:focus-visible {
+  outline: 2px solid #a8762a;
+  outline-offset: 2px;
+}
+
+.pb-folio {
+  margin: auto 0 0 !important;
+  text-align: center;
+  color: #a8762a;
+  font-size: 12px;
+}
+
+/* the page-by-page reveal: each entry rises in turn once the cover has moved */
+@keyframes pb-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -1098,15 +1333,449 @@ ol {
   }
 }
 
-/* When the folder opens, the prices come up off each document */
-.ffl-open .pf-price {
-  animation: pf-rise 700ms var(--ease-out) 380ms both;
+.pb-open .pb-cell {
+  animation: pb-rise 0.8s var(--ease-out) both;
+  animation-delay: calc(0.9s + var(--i) * 0.09s);
+}
+
+/* the cover: leather front, endpaper inside, hinged on the spine */
+.pb-cover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pb-spine);
+  width: var(--pb-w);
+  z-index: 3;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.pb-open .pb-cover {
+  transform: rotateY(-180deg);
+  cursor: default;
+  pointer-events: none;
+}
+
+.pb-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 12px 12px 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pb-front {
+  color: #ecd7a4;
+  background: linear-gradient(165deg, #2a1f17 0%, #140f0b 40%, #0c0a08 70%, #1c150f 100%);
+  box-shadow: inset 0 0 0 1px rgba(214, 180, 110, 0.42), inset 16px 0 22px -16px rgba(0, 0, 0, 0.95),
+    inset -3px 0 0 rgba(0, 0, 0, 0.6), 0 40px 70px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* grain: pebbled leather under the black */
+.pb-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' seed='7' stitchTiles='stitch' result='t'/><feDiffuseLighting in='t' surfaceScale='1.4' lighting-color='%23c9a46b' result='d'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting></filter><rect width='220' height='220' filter='url(%23l)'/></svg>");
+  background-size: 220px 220px;
+}
+
+/* a slow gold foil sheen across the leather, every few seconds */
+.pb-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(214, 180, 110, 0.16) 50%, transparent 60%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 130% 0;
+  animation: pb-sweep 9s ease-in-out 2s infinite;
+}
+
+@keyframes pb-sweep {
+  0%,
+  45% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+.pb-frame {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
+  left: 26px;
+  border: 1px solid rgba(214, 180, 110, 0.5);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.pb-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(214, 180, 110, 0.22);
+  border-radius: 4px;
+}
+
+.pb-corner {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  color: rgba(214, 180, 110, 0.85);
+  pointer-events: none;
+}
+
+.pb-corner path[fill] {
+  stroke: none;
+}
+
+.pb-tl {
+  top: 12px;
+  left: 20px;
+}
+
+.pb-tr {
+  top: 12px;
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+.pb-bl {
+  bottom: 12px;
+  left: 20px;
+  transform: scaleY(-1);
+}
+
+.pb-br {
+  bottom: 12px;
+  right: 12px;
+  transform: scale(-1, -1);
+}
+
+.pb-hinge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  background: repeating-linear-gradient(
+      180deg,
+      transparent 0 9%,
+      rgba(214, 180, 110, 0.5) 9% 9.4%,
+      transparent 9.4% 91%,
+      rgba(214, 180, 110, 0.5) 91% 91.4%,
+      transparent 91.4%
+    ),
+    linear-gradient(90deg, #050403, #1f1712 55%, #0c0907);
+  box-shadow: inset -1px 0 0 rgba(214, 180, 110, 0.35);
+}
+
+.pb-center {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-54%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pb-seal {
+  position: relative;
+  width: 40%;
+  aspect-ratio: 1;
+  margin-bottom: 7%;
+  display: grid;
+  place-items: center;
+}
+
+/* a hairline ring with ticks turns slowly around the mark */
+.pb-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: pb-spin 60s linear infinite;
+}
+
+.pb-ring-line {
+  fill: none;
+  stroke: rgba(214, 180, 110, 0.55);
+  stroke-width: 0.8;
+}
+
+.pb-ring-ticks {
+  fill: none;
+  stroke: rgba(214, 180, 110, 0.6);
+  stroke-width: 3;
+  stroke-dasharray: 0.6 11.1;
+}
+
+.pb-ring-arc {
+  fill: none;
+  stroke: rgba(236, 215, 164, 0.85);
+  stroke-width: 1.2;
+  stroke-dasharray: 70 400 30 200;
+  stroke-linecap: round;
+}
+
+@keyframes pb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pb-emblem {
+  position: relative;
+  width: 56%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(214, 180, 110, 0.22));
+}
+
+.pb-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: calc(var(--pb-w) * 0.082);
+  line-height: 1.05;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f3e4bd;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.pb-rule {
+  display: block;
+  width: 34%;
+  height: 1px;
+  margin: 0.9em 0 0.8em;
+  background: linear-gradient(90deg, transparent, rgba(214, 180, 110, 0.9), transparent);
+}
+
+.pb-sub {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--pb-w) * 0.04);
+  color: rgba(236, 215, 164, 0.9);
+}
+
+.pb-line {
+  margin: 0.35em 0 0;
+  font-size: calc(var(--pb-w) * 0.026);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(214, 180, 110, 0.8);
+}
+
+.pb-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  margin: 0;
+  text-align: center;
+  font-size: calc(var(--pb-w) * 0.024);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(214, 180, 110, 0.8);
+}
+
+/* the back of the cover: dark endpaper with a fine gold pattern, seen only as the cover swings */
+.pb-back {
+  transform: rotateY(180deg);
+  background: #120e0b;
+  box-shadow: inset 0 0 0 1px rgba(214, 180, 110, 0.3);
+}
+
+.pb-endpaper {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(214, 180, 110, 0.25);
+  border-radius: 6px;
+  background: repeating-linear-gradient(45deg, transparent 0 14px, rgba(214, 180, 110, 0.05) 14px 15px);
+}
+
+/* the light that runs down the spine as the book opens */
+.pb-trail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pb-spine);
+  width: 90px;
+  margin-left: -45px;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(214, 180, 110, 0.28), transparent);
+}
+
+.pb-open .pb-trail {
+  animation: pb-trail 1.6s ease-out 0.2s 1 both;
+}
+
+@keyframes pb-trail {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.pb-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.pb-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(214, 180, 110, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--champagne);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.pb-toggle:hover {
+  background: rgba(214, 180, 110, 0.1);
+}
+
+.pb-toggle:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.pb-toggle i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* Phones: one page, scrolled, holding all four packages */
+@media (max-width: 760px) {
+  .pb-book {
+    --pb-w: min(84vw, 420px);
+    --pb-h: clamp(540px, 74svh, 660px);
+    --pb-spine: 0px;
+    --pb-shift: 0px;
+    width: var(--pb-w);
+  }
+
+  .pb-block,
+  .pb-trail,
+  .pb-ground {
+    display: none;
+  }
+
+  .pb-page-l,
+  .pb-page-r {
+    display: none;
+  }
+
+  .pb-page-m {
+    display: flex;
+    left: 0;
+    width: var(--pb-w);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 30px 26px 24px;
+  }
+
+  .pb-page-m .pb-cell:first-of-type {
+    border-top: 0;
+  }
+
+  .pb-scene {
+    padding-bottom: 72px;
+  }
+
+  /* on phones the cover leaves the page once it has turned */
+  .pb-open .pb-cover {
+    opacity: 0;
+    transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1), opacity 0s linear 1.3s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ffl-open .pf-price {
+  .pb-tilt,
+  .pb-book,
+  .pb-cover,
+  .pb-page,
+  .pb-block,
+  .pb-cell,
+  .pb-trail,
+  .pb-sweep,
+  .pb-ring,
+  .pb-dust i,
+  .pb-toggle {
+    animation: none;
+    transition: none;
+  }
+
+  .pb-open .pb-cell {
     animation: none;
   }
+}
+
+/* package dialog, set on the same paper-and-gold system as the book */
+.pf-dialog-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.pf-dialog-fit {
+  margin: 0;
+  color: var(--muted-on-dark);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.pf-dialog-fit span {
+  display: block;
+  margin-bottom: 0.2em;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 @media (max-width: 960px) {
