@@ -792,9 +792,9 @@ ol {
 
 .reply {
   padding: 14px 16px;
-  border-left: 3px solid var(--gold);
-  border-radius: 0 10px 10px 0;
-  background: #17130f;
+  border: 1px solid rgba(217, 162, 75, 0.45);
+  border-radius: 10px;
+  background: rgba(217, 162, 75, 0.06);
   animation: rise 500ms var(--ease-out) both;
 }
 
