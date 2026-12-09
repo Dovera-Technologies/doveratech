@@ -1,6 +1,7 @@
 "use client"
 
 import { FrostedFolderLookbook, type FolderSheet } from "./ui/frosted-folder-lookbook"
+import { ASSET_BASE } from "../lib/site"
 
 export type PriceTier = {
   name: string
@@ -40,13 +41,14 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
       subtitle="Four packages, one-time"
       line="CAD, plus HST"
       footer="Deposit to start"
-      wordmark="Dôvera"
+      wordmark=""
+      emblem={ASSET_BASE + "/brand/dovera-mark.png"}
       sheets={sheets}
       renderSheet={(_sheet, i) => (tiers[i] ? <PriceDoc tier={tiers[i]} index={i} /> : null)}
       finish="black"
-      tint="#ffc83a"
+      tint="#d2aa6c"
       paper="#121212"
-      background="#0c0a08"
+      background="transparent"
       openLabel="Open price list"
       closeLabel="Close price list"
       height="clamp(540px, 78svh, 720px)"

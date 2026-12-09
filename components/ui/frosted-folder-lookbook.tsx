@@ -27,6 +27,8 @@ export type FrostedFolderLookbookProps = {
   footer?: string
   /** Liquid chrome wordmark at the bottom-right of the cover. Keep it short. */
   wordmark?: string
+  /** Brand mark image centred on the cover. When set, the title block is centred under it. */
+  emblem?: string
   /** The sheets inside; the first four are used. */
   sheets?: FolderSheet[]
   /** Replaces the photo and caption on each sheet, e.g. for a price tier. Keep it free of functions when passed from a server component. */
@@ -282,6 +284,11 @@ const CSS =
   ".ffl-black .ffl-foot p{color:rgba(236,215,164,.85)}" +
   ".ffl-black .ffl-hint{color:rgba(236,215,164,.7)}" +
   ".ffl-black .ffl-hint:hover{color:#ecd7a4}" +
+  ".ffl-center{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-52%);display:flex;flex-direction:column;align-items:center;text-align:center}" +
+  ".ffl-emblem{display:block;width:34%;height:auto;margin:0 0 7%;filter:drop-shadow(0 0 16px rgba(210,170,108,.16))}" +
+  ".ffl-center .ffl-title{margin:0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:500;font-size:calc(var(--ffl-t) * 1.1);letter-spacing:.2em;line-height:1.05;text-transform:uppercase;color:#f3e4bd}" +
+  ".ffl-rule{display:block;width:30%;height:1px;margin:.95em 0 .85em;background:linear-gradient(90deg,transparent,rgba(214,180,110,.85),transparent)}" +
+  ".ffl-center p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--ffl-s) * 1.9);letter-spacing:.03em;line-height:1.35;text-transform:none;color:rgba(236,215,164,.85)}" +
   "@media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}"
 
 const STYLE = CSS.replace("NOISE_URL", NOISE)
@@ -292,6 +299,7 @@ export function FrostedFolderLookbook({
   line = "Studio archive · 2027",
   footer = "Handle with care",
   wordmark = "Folio",
+  emblem,
   sheets = DEFAULT_SHEETS,
   renderSheet,
   finish = "frosted",
@@ -560,11 +568,21 @@ export function FrostedFolderLookbook({
           <div ref={coverRef} className="ffl-cover" style={{ left: SPINE * 100 + "%", transformOrigin: "0 50%" }}>
             <div className="ffl-sheen" aria-hidden="true" />
             <div ref={faceRef} className="ffl-face">
-              <div className="ffl-head">
-                <h2 className="ffl-title">{title}</h2>
-                {subtitle ? <p>{subtitle}</p> : null}
-                {line ? <p>{line}</p> : null}
-              </div>
+              {emblem ? (
+                <div className="ffl-center">
+                  <img className="ffl-emblem" src={emblem} alt="" aria-hidden="true" draggable={false} />
+                  <h2 className="ffl-title">{title}</h2>
+                  <span className="ffl-rule" aria-hidden="true" />
+                  {subtitle ? <p>{subtitle}</p> : null}
+                  {line ? <p>{line}</p> : null}
+                </div>
+              ) : (
+                <div className="ffl-head">
+                  <h2 className="ffl-title">{title}</h2>
+                  {subtitle ? <p>{subtitle}</p> : null}
+                  {line ? <p>{line}</p> : null}
+                </div>
+              )}
               <div className="ffl-foot">
                 {footer ? <p>{footer}</p> : <span />}
                 {wordmark ? (

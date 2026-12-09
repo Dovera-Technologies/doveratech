@@ -1,7 +1,6 @@
-import { ASSET_BASE, CONTACT_EMAIL, COMPANY_NAME } from "../lib/site";
+import { ASSET_BASE, CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_NUMBER, COMPANY_NAME } from "../lib/site";
 import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
-import ContactForm from "../components/ContactForm";
 import HeroShowcase from "../components/HeroShowcase";
 import PricingFolder from "../components/PricingFolder";
 import PromptBox from "../components/PromptBox";
@@ -416,16 +415,15 @@ export default function Home() {
         <section id="contact" className="cta" aria-labelledby="cta-title">
           <div className="wrap">
             <Reveal>
-              <div className="contact-grid">
-                <div className="contact-intro">
-                  <p className="eyebrow">Contact</p>
-                  <h2 id="cta-title">Get a free mockup of your site.</h2>
-                  <p>
-                    Tell us a little about your business. We&apos;ll reply with a mockup, and you can decide after
-                    you have seen it.
-                  </p>
-                </div>
-                <ContactForm email={CONTACT_EMAIL} />
+              <p className="eyebrow">Contact us</p>
+              <h2 id="cta-title">Talk to us about your site.</h2>
+              <p>Email, call or message us on WhatsApp.</p>
+              <div className="cta-actions">
+                <a className="button" href={`mailto:${CONTACT_EMAIL}`}>Email us</a>
+                <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>Call us</a>
+                <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </div>
             </Reveal>
           </div>
