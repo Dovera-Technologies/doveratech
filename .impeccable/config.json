@@ -2,16 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "gradient-text",
-        "value": "*",
-        "files": [
-          "components/ui/frosted-folder-lookbook.tsx"
-        ],
-        "createdAt": "2026-12-09T08:44:04.027Z",
-        "reason": "Agent, at user request for a realistic gold-foil title on the leather binder cover: one decorative instance, not a heading or metric"
-      }
-    ]
+    "ignoreValues": []
   }
 }
