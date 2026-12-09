@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, COMPANY_NAME } from "../lib/site";
+import { ASSET_BASE, CONTACT_EMAIL, COMPANY_NAME } from "../lib/site";
 import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
 import ContactForm from "../components/ContactForm";
@@ -140,7 +140,7 @@ export default function Home() {
 
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <img className="hero-mark" src="/brand/dovera-mark.png" alt="" aria-hidden="true" />
+          <img className="hero-mark" src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" aria-hidden="true" />
           <div className="wrap">
             <div>
               <p className="eyebrow">Websites for restaurants and trades</p>
@@ -409,7 +409,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap">
           <span className="footer-brand">
-            <img src="/brand/dovera-mark.png" alt="" width={32} height={32} />
+            <img src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" width={32} height={32} />
             <span>{COMPANY_NAME}</span>
           </span>
           <nav aria-label="Footer">

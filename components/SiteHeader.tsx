@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { COMPANY_NAME } from "../lib/site";
+import { ASSET_BASE, COMPANY_NAME } from "../lib/site";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
@@ -39,7 +39,7 @@ export default function SiteHeader() {
     >
       <div className="wrap">
         <a className="wordmark" href="#top" onClick={close}>
-          <img src="/brand/dovera-mark.png" alt="" width={44} height={44} />
+          <img src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" width={44} height={44} />
           <span>{COMPANY_NAME}</span>
         </a>
 
