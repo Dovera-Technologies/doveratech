@@ -4,6 +4,8 @@ import Reveal from "../components/Reveal";
 import HeroShowcase from "../components/HeroShowcase";
 import PricingFolder from "../components/PricingFolder";
 import PromptBox from "../components/PromptBox";
+import Flourish from "../components/Flourish";
+import EnquiryTriage from "../components/EnquiryTriage";
 
 const tiers = [
   {
@@ -11,24 +13,28 @@ const tiers = [
     price: "$6,000",
     text: "One to five pages, mobile design, a contact form, and Google Business Profile setup.",
     fit: "Trades and small shops getting online for the first time.",
+    includes: ["One to five pages", "Mobile-friendly design", "Contact form", "Google Business Profile setup"],
   },
   {
     name: "Growth",
     price: "$9,000",
     text: "Starter plus online ordering or a quote or booking form, local search work, and three months of edits.",
     fit: "Single-location restaurants and cafes.",
+    includes: ["Everything in Starter", "Online ordering, or a quote or booking form", "Local search work", "Three months of edits"],
   },
   {
     name: "Pro",
     price: "$12,500",
     text: "Growth plus AI phone answering setup, custom copy, and analytics.",
     fit: "Busy restaurants and multi-crew trades.",
+    includes: ["Everything in Growth", "AI phone answering setup", "Custom copy", "Analytics setup"],
   },
   {
     name: "Premium",
     price: "$25,000",
     text: "Pro plus custom integrations and setup for more than one location.",
     fit: "Larger and multi-location businesses.",
+    includes: ["Everything in Pro", "Custom integrations", "Setup for more than one location"],
   },
 ];
 
@@ -71,19 +77,19 @@ const reasons = [
 const team = [
   {
     initials: "SA",
-    name: "Sayeed Ahmed",
+    name: "Sayeed A.",
     role: "Director and project manager",
     text: "Runs projects, pricing and contracts.",
   },
   {
     initials: "VL",
-    name: "Vincent Li",
+    name: "Vincent L.",
     role: "Director",
     text: "Leads the build and reviews every project.",
   },
   {
     initials: "AS",
-    name: "Alan Switas",
+    name: "Alan S.",
     role: "Sales and marketing",
     text: "Talks with local owners and keeps every project moving.",
   },
@@ -267,6 +273,7 @@ export default function Home() {
 
         <section id="pricing" className="section" aria-labelledby="pricing-title">
           <div className="wrap">
+            <Flourish />
             <Reveal>
               <div className="section-head">
                 <p className="eyebrow">Pricing</p>
@@ -348,6 +355,21 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="live" className="section" aria-labelledby="live-title">
+          <div className="wrap live-grid">
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">AI in action</p>
+                <h2 id="live-title">A new enquiry, read, sorted and answered in draft.</h2>
+                <p>The assistant reads each message, tags what the guest wants and drafts a reply for you to approve.</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <EnquiryTriage />
+            </Reveal>
+          </div>
+        </section>
+
         <section id="why-us" className="section" aria-labelledby="why-title">
           <div className="wrap">
             <Reveal>
@@ -372,6 +394,7 @@ export default function Home() {
 
         <section id="team" className="light section" aria-labelledby="team-title">
           <div className="wrap">
+            <Flourish tone="light" />
             <Reveal>
               <div className="section-head">
                 <p className="eyebrow">Who we are</p>
@@ -414,16 +437,37 @@ export default function Home() {
 
         <section id="contact" className="cta" aria-labelledby="cta-title">
           <div className="wrap">
+            <Flourish />
             <Reveal>
-              <p className="eyebrow">Contact us</p>
-              <h2 id="cta-title">Talk to us about your site.</h2>
-              <p>Email, call or message us on WhatsApp.</p>
-              <div className="cta-actions">
-                <a className="button" href={`mailto:${CONTACT_EMAIL}`}>Email us</a>
-                <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>Call us</a>
-                <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-                  WhatsApp
-                </a>
+              <div className="contact-head">
+                <p className="eyebrow">Contact us</p>
+                <h2 id="cta-title">Talk to us about your site.</h2>
+                <p>Email, call or message us on WhatsApp.</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="contact-cards">
+                <article className="contact-card">
+                  <p className="contact-kicker">Email</p>
+                  <p className="contact-value">{CONTACT_EMAIL}</p>
+                  <a className="button" href={`mailto:${CONTACT_EMAIL}`}>
+                    Email us
+                  </a>
+                </article>
+                <article className="contact-card">
+                  <p className="contact-kicker">Phone</p>
+                  <p className="contact-value">Speak to us directly.</p>
+                  <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>
+                    Call us
+                  </a>
+                </article>
+                <article className="contact-card">
+                  <p className="contact-kicker">WhatsApp</p>
+                  <p className="contact-value">Send us a message.</p>
+                  <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                </article>
               </div>
             </Reveal>
           </div>

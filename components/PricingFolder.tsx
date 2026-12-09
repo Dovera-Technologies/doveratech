@@ -1,5 +1,6 @@
 "use client"
 
+import { useRef } from "react"
 import { FrostedFolderLookbook, type FolderSheet } from "./ui/frosted-folder-lookbook"
 import { ASSET_BASE } from "../lib/site"
 
@@ -8,9 +9,12 @@ export type PriceTier = {
   price: string
   text: string
   fit: string
+  includes: string[]
 }
 
 function PriceDoc({ tier, index }: { tier: PriceTier; index: number }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const stop = (e: { stopPropagation: () => void }) => e.stopPropagation()
   return (
     <div className="pf-doc">
       <p className="pf-kicker">Tier {String(index + 1).padStart(2, "0")}</p>
@@ -21,6 +25,42 @@ function PriceDoc({ tier, index }: { tier: PriceTier; index: number }) {
         <span>Best for</span>
         {tier.fit}
       </p>
+      <button
+        type="button"
+        className="pf-more"
+        onPointerDown={stop}
+        onClick={(e) => {
+          stop(e)
+          dialog.current?.showModal()
+        }}
+      >
+        What&apos;s included
+      </button>
+      <dialog
+        ref={dialog}
+        className="pf-dialog"
+        aria-label={tier.name + " package details"}
+        onClick={(e) => {
+          stop(e)
+          if (e.target === dialog.current) dialog.current?.close()
+        }}
+        onPointerDown={stop}
+      >
+        <div className="pf-dialog-in">
+          <p className="pf-kicker">{tier.name}</p>
+          <p className="pf-dialog-price">{tier.price}</p>
+          <p className="pf-dialog-text">{tier.text}</p>
+          <ul className="pf-includes">
+            {tier.includes.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="pf-dialog-note">Your written quote confirms the final price before you sign.</p>
+          <button type="button" className="button ghost small" onClick={() => dialog.current?.close()}>
+            Close
+          </button>
+        </div>
+      </dialog>
     </div>
   )
 }
@@ -46,12 +86,13 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
       sheets={sheets}
       renderSheet={(_sheet, i) => (tiers[i] ? <PriceDoc tier={tiers[i]} index={i} /> : null)}
       finish="black"
+      clips={false}
       tint="#d2aa6c"
       paper="#121212"
       background="transparent"
       openLabel="Open price list"
       closeLabel="Close price list"
-      height="clamp(540px, 78svh, 720px)"
+      height="clamp(460px, 66svh, 600px)"
     />
   )
 }

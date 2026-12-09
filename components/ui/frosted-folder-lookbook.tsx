@@ -29,6 +29,8 @@ export type FrostedFolderLookbookProps = {
   wordmark?: string
   /** Brand mark image centred on the cover. When set, the title block is centred under it. */
   emblem?: string
+  /** Paper clip and binder clip. Off for the leather book. */
+  clips?: boolean
   /** The sheets inside; the first four are used. */
   sheets?: FolderSheet[]
   /** Replaces the photo and caption on each sheet, e.g. for a price tier. Keep it free of functions when passed from a server component. */
@@ -233,6 +235,9 @@ function pose(L: Layout, S: Motion, lift: number) {
 const NOISE =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>\")"
 
+const LEATHER =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' seed='7' stitchTiles='stitch' result='t'/><feDiffuseLighting in='t' surfaceScale='1.4' lighting-color='%23c9a46b' result='d'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting></filter><rect width='220' height='220' filter='url(%23l)'/></svg>\")"
+
 const CSS =
   ".ffl-root{position:relative;overflow:hidden;width:100%;background:var(--ffl-bg);color:#dff3f6;font-family:ui-sans-serif,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}" +
   ".ffl-root img{max-width:none}" +
@@ -289,9 +294,18 @@ const CSS =
   ".ffl-center .ffl-title{margin:0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:500;font-size:calc(var(--ffl-t) * 1.1);letter-spacing:.2em;line-height:1.05;text-transform:uppercase;color:#f3e4bd}" +
   ".ffl-rule{display:block;width:30%;height:1px;margin:.95em 0 .85em;background:linear-gradient(90deg,transparent,rgba(214,180,110,.85),transparent)}" +
   ".ffl-center p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--ffl-s) * 1.9);letter-spacing:.03em;line-height:1.35;text-transform:none;color:rgba(236,215,164,.85)}" +
+  ".ffl-black .ffl-back{background:linear-gradient(180deg,#2b170d,#1a0d07 45%,#120805 80%,#22120a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 40px 80px -28px rgba(0,0,0,.95)}" +
+  ".ffl-black .ffl-tab{display:none}" +
+  ".ffl-black .ffl-paper{background:linear-gradient(90deg,#e9dcc0,#d2c4a4);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 16px -8px rgba(0,0,0,.8)}" +
+  ".ffl-black .ffl-cover{background:radial-gradient(120% 90% at 30% 20%,rgba(128,76,40,.22),transparent 60%),linear-gradient(170deg,#3a2213,#24130a 28%,#1a0e07 62%,#2a170c);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.75),inset 2px 2px 2px rgba(255,214,160,.1),inset -4px -6px 14px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.5)}" +
+  ".ffl-black .ffl-cover:before{background-image:LEATHER_URL;background-size:220px 220px;opacity:.55;mix-blend-mode:overlay}" +
+  ".ffl-black .ffl-cover:after{content:'';position:absolute;inset:3.2% 4.2%;border:1.5px dashed rgba(214,180,110,.5);border-radius:9px;pointer-events:none}" +
+  ".ffl-black .ffl-spine{background:repeating-linear-gradient(180deg,transparent 0 11%,rgba(214,180,110,.75) 11% 12%,transparent 12% 88%,rgba(214,180,110,.75) 88% 89%,transparent 89%),linear-gradient(90deg,#0d0604,#2e1a0d 35%,#3d2412 50%,#1e110a 80%,#0b0503);box-shadow:inset 1px 0 0 rgba(255,220,170,.12),inset -2px 0 4px rgba(0,0,0,.6),-10px 0 26px -12px rgba(0,0,0,.6)}" +
+  ".ffl-black .ffl-center .ffl-title{background:linear-gradient(100deg,#8a6a35 0%,#f3dca0 22%,#c9a164 40%,#fff1c9 52%,#a57c40 70%,#e8cc8a 88%,#8a6a35 100%);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+  ".ffl-black .ffl-emblem{filter:drop-shadow(0 1px 0 rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(210,170,108,.18))}" +
   "@media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}"
 
-const STYLE = CSS.replace("NOISE_URL", NOISE)
+const STYLE = CSS.replace("NOISE_URL", NOISE).split("LEATHER_URL").join(LEATHER)
 
 export function FrostedFolderLookbook({
   title = "File 01",
@@ -300,6 +314,7 @@ export function FrostedFolderLookbook({
   footer = "Handle with care",
   wordmark = "Folio",
   emblem,
+  clips = true,
   sheets = DEFAULT_SHEETS,
   renderSheet,
   finish = "frosted",
@@ -617,7 +632,7 @@ export function FrostedFolderLookbook({
                   </svg>
                 ) : null}
               </div>
-              <svg className="ffl-pclip" viewBox="0 0 24 94" width={pcH * (24 / 94)} height={pcH} style={{ top: -pcH * 0.13 }} aria-hidden="true">
+              {clips ? <svg className="ffl-pclip" viewBox="0 0 24 94" width={pcH * (24 / 94)} height={pcH} style={{ top: -pcH * 0.13 }} aria-hidden="true">
                 <defs>
                   <linearGradient ref={gradRef} id={uid + "p"} x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(18 .5 .5)">
                     <stop offset="0" stopColor="#8fa1a6" />
@@ -628,11 +643,11 @@ export function FrostedFolderLookbook({
                   </linearGradient>
                 </defs>
                 <path d="M9 26V72a4.5 4.5 0 0 0 9 0V12a8 8 0 0 0-16 0V80a10 10 0 0 0 20 0V30" fill="none" stroke={"url(#" + uid + "p)"} strokeWidth="2.1" strokeLinecap="round" />
-              </svg>
+              </svg> : null}
             </div>
           </div>
           <div className="ffl-spine" style={{ width: SPINE * 100 + "%" }} aria-hidden="true" />
-          <svg
+          {clips ? <svg
             ref={bclipRef}
             className="ffl-bclip"
             viewBox="0 0 120 64"
@@ -667,7 +682,7 @@ export function FrostedFolderLookbook({
               <rect ref={glossRef} x="86" y="5" width="9" height="54" fill={"url(#" + uid + "g)"} />
             </g>
             <path d="M76 5v54" stroke="#3b4246" strokeWidth="1.4" />
-          </svg>
+          </svg> : null}
         </div>
       </div>
       <button type="button" className="ffl-hint" style={{ bottom: L ? L.vp : 18, height: HINT_H }} aria-expanded={open} onClick={() => toggle()}>

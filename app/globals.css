@@ -52,7 +52,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --measure: 62ch;
   --gutter: clamp(16px, 4vw, 48px);
-  --space-section: clamp(88px, 12vw, 168px);
+  --space-section: clamp(72px, 8vw, 112px);
   color-scheme: dark light;
 }
 
@@ -78,7 +78,7 @@ body {
 }
 
 ::selection {
-  background: var(--gold-shine);
+  background: var(--gold);
   color: var(--ink);
 }
 
@@ -1846,4 +1846,317 @@ section[id] {
   .field-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Price details dialog */
+.pf-more {
+  margin-top: auto;
+  align-self: flex-start;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(214, 180, 110, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.pf-more:hover {
+  background: rgba(214, 180, 110, 0.12);
+}
+
+.pf-dialog {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(214, 180, 110, 0.45);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #211a13, #15110c);
+  color: #f1e6c8;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 230, 180, 0.04);
+}
+
+.pf-dialog::backdrop {
+  background: rgba(8, 6, 4, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.pf-dialog-in {
+  display: grid;
+  gap: 14px;
+  padding: 32px 30px 28px;
+}
+
+.pf-dialog-in > .button {
+  justify-self: start;
+}
+
+.pf-dialog-price {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--champagne);
+}
+
+.pf-dialog-text,
+.pf-dialog-note {
+  margin: 0;
+  color: var(--muted-on-dark);
+  font-size: 0.98rem;
+}
+
+.pf-dialog-note {
+  font-size: 0.86rem;
+  opacity: 0.85;
+}
+
+.pf-includes {
+  display: grid;
+  gap: 0;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(214, 180, 110, 0.25);
+}
+
+.pf-includes li {
+  padding: 11px 0 11px 22px;
+  border-bottom: 1px solid rgba(214, 180, 110, 0.2);
+  position: relative;
+  font-size: 0.98rem;
+}
+
+.pf-includes li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--gold);
+}
+
+/* Ornamental flourish between sections */
+.flourish {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto clamp(40px, 5vw, 64px);
+}
+
+.flourish svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Contact: three cards */
+.contact-head {
+  display: grid;
+  gap: 14px;
+  max-width: 62ch;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.contact-card {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 30px 28px;
+  border: 1px solid rgba(214, 180, 110, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a221a, #211b14);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 180, 0.05);
+}
+
+.contact-kicker {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  margin: 0;
+  color: var(--bone);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.contact-card .button {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AI in action: triage demo */
+.live-grid {
+  display: grid;
+  gap: 48px;
+}
+
+.triage {
+  border: 1px solid var(--rule-on-dark);
+  border-radius: 14px;
+  background: var(--panel);
+  overflow: hidden;
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.75);
+}
+
+.triage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rule-on-dark);
+  color: var(--muted-on-dark);
+  font-size: 0.86rem;
+}
+
+.triage-feed {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.triage-item {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border-bottom: 1px solid var(--rule-on-dark);
+  min-height: 150px;
+}
+
+.triage-item.done {
+  opacity: 0.55;
+}
+
+.triage-item.live {
+  min-height: 0;
+  border-bottom: 0;
+}
+
+.triage-from {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.triage-msg {
+  margin: 0;
+  color: var(--bone);
+  font-size: 1rem;
+  min-height: 1.5em;
+}
+
+.triage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.triage-chip {
+  padding: 5px 11px;
+  border: 1px solid rgba(214, 180, 110, 0.55);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  animation: rise 360ms var(--ease-out) both;
+}
+
+.triage-draft {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(214, 180, 110, 0.35);
+  border-radius: 12px;
+  background: rgba(214, 180, 110, 0.06);
+}
+
+.triage-draft p {
+  margin: 0;
+  color: var(--bone);
+  font-size: 0.96rem;
+}
+
+.triage-label {
+  color: var(--gold) !important;
+  font-size: 0.74rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.triage-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--gold);
+  animation: triage-blink 900ms steps(1) infinite;
+}
+
+@keyframes triage-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .live-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 72px;
+  }
+}
+
+.triage-actions .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  line-height: 1;
+}
+
+/* Contact block: the cards span the full width of the section */
+.cta .wrap {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+.contact-head {
+  justify-self: start;
 }
