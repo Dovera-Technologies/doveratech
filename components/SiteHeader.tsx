@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ASSET_BASE, COMPANY_NAME } from "../lib/site";
 
 const links = [
@@ -33,6 +33,21 @@ export default function SiteHeader() {
   }, [open]);
 
   const [active, setActive] = useState<string | null>(null);
+
+  // Sliding pill: follows the hovered or focused link, and returns to the current section.
+  const navRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const placePill = (a: HTMLElement | null) => {
+    const ul = navRef.current;
+    if (!ul || !a) return setPill(null);
+    const u = ul.getBoundingClientRect();
+    const r = a.getBoundingClientRect();
+    setPill({ x: r.left - u.left, w: r.width });
+  };
+  const resetPill = () => {
+    const current = navRef.current?.querySelector<HTMLElement>('a[aria-current="true"]') ?? null;
+    placePill(current);
+  };
 
   // Highlight the nav link for the section currently in view.
   useEffect(() => {
@@ -78,12 +93,21 @@ export default function SiteHeader() {
         </button>
 
         <nav id="site-nav" className="site-nav" aria-label="Main">
+          <div className="nav-track" ref={navRef} onMouseLeave={resetPill}>
+            <span
+              className={`nav-pill${pill ? " is-on" : ""}`}
+              aria-hidden="true"
+              style={pill ? { transform: `translateX(${pill.x}px)`, width: pill.w } : undefined}
+            />
           <ul className="nav-links">
             {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={`${ASSET_BASE}/${l.href}`}
                   onClick={close}
+                  onMouseEnter={(e) => placePill(e.currentTarget)}
+                  onFocus={(e) => placePill(e.currentTarget)}
+                  onBlur={resetPill}
                   aria-current={active === l.href ? "true" : undefined}
                 >
                   {l.label}
@@ -96,6 +120,7 @@ export default function SiteHeader() {
               </a>
             </li>
           </ul>
+          </div>
         </nav>
       </div>
     </header>

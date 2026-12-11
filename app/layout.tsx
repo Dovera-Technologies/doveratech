@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { COMPANY_NAME } from "../lib/site";
+import Effects from "../components/Effects";
 
 const title = "Dôvera Technologies: websites for restaurants and trades";
 const description =
@@ -61,7 +62,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <Effects />
+        {children}
+      </body>
     </html>
   );
 }

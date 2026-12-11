@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent, type KeyboardEvent } from "react"
+import { burst } from "../lib/burst"
 
 /* Adapted from the "AI Input with Suggestions" component on 21st.dev (Kokonut UI), rebuilt
    with this site's own CSS. The three actions run on the text in the visitor's browser with
@@ -58,6 +59,7 @@ export default function PromptBox() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    burst(e.currentTarget.querySelector(".prompt-run"))
     submit()
   }
 

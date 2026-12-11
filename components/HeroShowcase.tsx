@@ -1,5 +1,6 @@
 "use client";
 
+import { burst } from "../lib/burst";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
@@ -201,6 +202,7 @@ function ChatSample() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    burst(e.currentTarget.querySelector(".demo-send"));
     send(draft);
   }
 

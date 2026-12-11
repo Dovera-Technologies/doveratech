@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { burst } from "../lib/burst";
 
 // What AI assistants and search tools can read about a business. Each item is something
 // the visitor confirms about their own site. Nothing is sent or scored anywhere else.
@@ -32,8 +33,18 @@ export default function AiVisibility() {
 
   const toggle = (id: string) => setDone((d) => ({ ...d, [id]: !d[id] }));
 
+  const root = useRef<HTMLDivElement>(null);
+  const celebrated = useRef(false);
+  useEffect(() => {
+    if (count === checks.length && !celebrated.current) {
+      celebrated.current = true;
+      burst(root.current?.querySelector(".aiv-score") ?? null, 26);
+    }
+    if (count < checks.length) celebrated.current = false;
+  }, [count]);
+
   return (
-    <div className="aiv">
+    <div className="aiv" data-tilt ref={root}>
       <div className="aiv-head">
         <div>
           <p className="aiv-kicker">Self-check, about 30 seconds</p>

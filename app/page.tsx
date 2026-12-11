@@ -256,7 +256,7 @@ export default function Home() {
                 <p className="eyebrow">How it works</p>
                 <h2 id="how-title">From a name to a live site, in three steps.</h2>
               </div>
-              <ol className="steps">
+              <ol className="steps" data-stagger>
                 {steps.map((s, i) => (
                   <li key={s.title}>
                     <span className="step-num" aria-hidden="true">
@@ -338,9 +338,9 @@ export default function Home() {
                   package.
                 </p>
               </div>
-              <ul className="ai-grid">
+              <ul className="ai-grid" data-stagger>
                 {aiFeatures.map((f) => (
-                  <li key={f.title}>
+                  <li key={f.title} data-tilt data-spot>
                     <span className="ai-tag">{f.tag}</span>
                     <h3>{f.title}</h3>
                     <p>{f.text}</p>
@@ -414,9 +414,9 @@ export default function Home() {
                 <h2 id="addons-title">More than the site, when you want it.</h2>
                 <p>Add-ons are priced on their own and quoted with your package.</p>
               </div>
-              <ul className="addon-grid">
+              <ul className="addon-grid" data-stagger>
                 {addOns.map((a, i) => (
-                  <li key={a.name} className={`addon-card${a.name.startsWith("AI assistant") ? " is-featured" : ""}`}>
+                  <li key={a.name} className={`addon-card${a.name.startsWith("AI assistant") ? " is-featured" : ""}`} data-tilt data-spot>
                     <div className="addon-top">
                       <span className="addon-num" aria-hidden="true">
                         {String(i + 1).padStart(2, "0")}
@@ -486,7 +486,7 @@ export default function Home() {
                 <p className="eyebrow">Questions</p>
                 <h2 id="faq-title">Good questions, short answers.</h2>
               </div>
-              <div className="faq">
+              <div className="faq" data-stagger>
                 {faqs.map((f) => (
                   <details key={f.q}>
                     <summary>{f.q}</summary>
@@ -509,15 +509,15 @@ export default function Home() {
               </div>
             </Reveal>
             <Reveal>
-              <div className="contact-cards">
-                <article className="contact-card">
+              <div className="contact-cards" data-stagger>
+                <article className="contact-card" data-tilt data-spot>
                   <p className="contact-kicker">Email</p>
                   <p className="contact-value">{CONTACT_EMAIL}</p>
                   <a className="button" href={`mailto:${CONTACT_EMAIL}`}>
                     Email us
                   </a>
                 </article>
-                <article className="contact-card">
+                <article className="contact-card" data-tilt data-spot>
                   <p className="contact-kicker">Office phone</p>
                   <p className="contact-value">{CONTACT_PHONE_DISPLAY}</p>
                   <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>
@@ -525,7 +525,7 @@ export default function Home() {
                   </a>
                 </article>
                 {WHATSAPP_NUMBER ? (
-                  <article className="contact-card">
+                  <article className="contact-card" data-tilt data-spot>
                     <p className="contact-kicker">WhatsApp</p>
                     <p className="contact-value">Send us a message.</p>
                     <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
