@@ -327,56 +327,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="pricing" className="section" aria-labelledby="pricing-title">
-          <div className="wrap">
-            <Flourish />
-            <Reveal>
-              <div className="section-head">
-                <p className="eyebrow">Pricing</p>
-                <h2 id="pricing-title">Four packages, one-time price.</h2>
-                <p>Prices are in Canadian dollars, plus HST. Your quote confirms the final price before you sign.</p>
-              </div>
-              <div className="price-folder">
-                <PricingFolder tiers={tiers} />
-              </div>
-              <ul className="sr-only">
-                {tiers.map((t) => (
-                  <li key={t.name}>
-                    {t.name}: {t.price}. {t.text} Best for {t.fit}
-                  </li>
-                ))}
-              </ul>
-              <p className="fine">
-                You pay a deposit to start and the rest at launch. Ongoing care and monthly services are quoted
-                separately.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="add-ons" className="light section" aria-labelledby="addons-title">
-          <div className="wrap">
-            <Reveal>
-              <div className="section-head">
-                <p className="eyebrow">Add-ons</p>
-                <h2 id="addons-title">More than the site, when you want it.</h2>
-                <p>Add-ons are priced on their own and quoted with your package.</p>
-              </div>
-              <ul className="addon-list">
-                {addOns.map((a) => (
-                  <li key={a.name} className="addon-row">
-                    <div>
-                      <h3>{a.name}</h3>
-                      <p>{a.text}</p>
-                    </div>
-                    <p className="addon-price">{a.price}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-
         <section id="ai" className="section" aria-labelledby="ai-title">
           <div className="wrap">
             <Reveal>
@@ -414,7 +364,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="live" className="section" aria-labelledby="live-title">
+        <section id="live" className="light section" aria-labelledby="live-title">
           <div className="wrap live-grid">
             <Reveal>
               <div className="section-head">
@@ -425,6 +375,60 @@ export default function Home() {
             </Reveal>
             <Reveal>
               <EnquiryTriage />
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="pricing" className="section" aria-labelledby="pricing-title">
+          <div className="wrap">
+            <Flourish />
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Pricing</p>
+                <h2 id="pricing-title">Four packages, one-time price.</h2>
+                <p>Prices are in Canadian dollars, plus HST. Your quote confirms the final price before you sign.</p>
+              </div>
+              <div className="price-folder">
+                <PricingFolder tiers={tiers} />
+              </div>
+              <ul className="sr-only">
+                {tiers.map((t) => (
+                  <li key={t.name}>
+                    {t.name}: {t.price}. {t.text} Best for {t.fit}
+                  </li>
+                ))}
+              </ul>
+              <p className="fine">
+                You pay a deposit to start and the rest at launch. Ongoing care and monthly services are quoted
+                separately.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="add-ons" className="light section" aria-labelledby="addons-title">
+          <div className="wrap">
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Add-ons</p>
+                <h2 id="addons-title">More than the site, when you want it.</h2>
+                <p>Add-ons are priced on their own and quoted with your package.</p>
+              </div>
+              <ul className="addon-grid">
+                {addOns.map((a, i) => (
+                  <li key={a.name} className={`addon-card${a.name.startsWith("AI assistant") ? " is-featured" : ""}`}>
+                    <div className="addon-top">
+                      <span className="addon-num" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {a.name.startsWith("AI assistant") ? <span className="addon-badge">New</span> : null}
+                    </div>
+                    <h3>{a.name}</h3>
+                    <p>{a.text}</p>
+                    <p className="addon-cost">{a.price}</p>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
         </section>
