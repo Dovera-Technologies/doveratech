@@ -4432,17 +4432,24 @@ section[id] {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
   gap: clamp(32px, 5vw, 72px);
-  transition: grid-template-columns 760ms var(--ease-out), gap 760ms var(--ease-out);
+  container-type: inline-size;
+  /* closing: the columns wait until the cover has shut (1.3s) before they move */
+  transition: grid-template-columns 760ms var(--ease-out) 1.3s, gap 760ms var(--ease-out) 1.3s;
 }
 
 .packages-grid.is-open {
   grid-template-columns: minmax(0, 0fr) minmax(0, 1fr);
   gap: 0;
+  /* opening: no delay, the spread centres straight away */
+  transition: grid-template-columns 760ms var(--ease-out), gap 760ms var(--ease-out);
 }
 
 .packages-intro {
+  /* fixed to its closed width, so the text never reflows while the columns animate */
+  width: calc((100cqw - clamp(32px, 5vw, 72px)) * 0.45);
   min-width: 0;
-  transition: opacity 360ms var(--ease-out), transform 620ms var(--ease-out), visibility 0s linear 0s;
+  /* closing: the text waits for the cover (1.3s) and the book's move (760ms) */
+  transition: opacity 500ms var(--ease-out) 1.9s, transform 620ms var(--ease-out) 1.9s, visibility 0s linear 1.9s;
 }
 
 .packages-intro .section-head {
@@ -4453,7 +4460,8 @@ section[id] {
   opacity: 0;
   transform: translateX(-32px);
   visibility: hidden;
-  transition: opacity 360ms var(--ease-out), transform 620ms var(--ease-out), visibility 0s linear 620ms;
+  /* opening: the text fades out at once, before the book starts to centre */
+  transition: opacity 240ms var(--ease-out) 0s, transform 420ms var(--ease-out) 0s, visibility 0s linear 240ms;
 }
 
 .packages-grid .price-folder {
@@ -4466,6 +4474,11 @@ section[id] {
 .packages-grid .pb-book {
   margin-left: calc(50% - var(--pb-w));
   margin-right: auto;
+  /* the cover shuts with no delay; the book then waits 1.3s before it moves right */
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1), margin-left 760ms var(--ease-out) 1.3s;
+}
+
+.packages-grid.is-open .pb-book {
   transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1), margin-left 760ms var(--ease-out);
 }
 
@@ -4476,8 +4489,26 @@ section[id] {
     gap: 40px;
   }
 
+  /* phones: the intro collapses above the book; its text fades in only after the cover has shut */
+  .packages-intro {
+    width: auto;
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 620ms var(--ease-out) 1.3s, opacity 500ms var(--ease-out) 1.3s,
+      transform 620ms var(--ease-out) 1.3s, visibility 0s linear 1.3s;
+  }
+
+  .packages-intro > .section-head {
+    min-height: 0;
+    overflow: hidden;
+  }
+
   .packages-grid.is-open .packages-intro {
-    display: none;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: grid-template-rows 620ms var(--ease-out) 0s, opacity 240ms var(--ease-out) 0s,
+      transform 420ms var(--ease-out) 0s, visibility 0s linear 620ms;
   }
 
   .packages-grid .pb-book {
@@ -4487,8 +4518,11 @@ section[id] {
 
 @media (prefers-reduced-motion: reduce) {
   .packages-grid,
+  .packages-grid.is-open,
   .packages-intro,
-  .packages-grid .pb-book {
+  .packages-grid.is-open .packages-intro,
+  .packages-grid .pb-book,
+  .packages-grid.is-open .pb-book {
     transition: none;
   }
 }
