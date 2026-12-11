@@ -71,8 +71,22 @@ function Tier({ tier, index }: { tier: PriceTier; index: number }) {
 
 /* The four packages in a black leather price book. The cover swings open on its spine to a
    two-page spread: straight pages, ivory paper, each tier set as an entry. */
-export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
-  const [open, setOpen] = useState(false)
+export default function PricingFolder({
+  tiers,
+  open: openProp,
+  onOpenChange,
+}: {
+  tiers: PriceTier[]
+  open?: boolean
+  onOpenChange?: (value: boolean) => void
+}) {
+  const [openState, setOpenState] = useState(false)
+  const controlled = openProp !== undefined
+  const open = controlled ? openProp : openState
+  const setOpen = (value: boolean) => {
+    if (!controlled) setOpenState(value)
+    onOpenChange?.(value)
+  }
   const tilt = useRef<HTMLDivElement>(null)
   const left = tiers.slice(0, 2)
   const right = tiers.slice(2)
@@ -206,7 +220,7 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
       </div>
 
       <div className="pb-controls">
-        <button type="button" className="pb-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className="pb-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
           <i aria-hidden="true" />
           {open ? "Close packages" : "Open packages"}
         </button>

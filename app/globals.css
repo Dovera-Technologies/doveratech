@@ -1088,7 +1088,7 @@ ol {
 
 .pb-book {
   --pb-w: min(40vw, 500px);
-  --pb-h: clamp(640px, 82svh, 740px);
+  --pb-h: clamp(600px, 74svh, 680px);
   --pb-spine: var(--pb-w);
   --pb-shift: calc(var(--pb-w) * -0.5);
   position: relative;
@@ -4064,6 +4064,9 @@ section[id] {
 
 .contact-list .button {
   flex: none;
+  width: 176px;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
 @media (max-width: 860px) {
@@ -4172,3 +4175,321 @@ section[id] {
     animation: none;
   }
 }
+
+/* ---- Hero mockup: the upgraded window ---- */
+.stage {
+  isolation: isolate;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4% 4% 10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(214, 170, 108, 0.3), transparent 70%);
+  filter: blur(30px);
+}
+
+.win {
+  overflow: hidden;
+  border: 1px solid rgba(226, 192, 130, 0.5);
+  background: linear-gradient(180deg, #2b2218, #1f1812);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.14),
+    0 50px 80px -40px rgba(0, 0, 0, 0.85),
+    0 30px 60px -30px rgba(214, 170, 108, 0.25);
+}
+
+/* a soft sheen crosses the whole window on hover */
+.win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(236, 215, 165, 0.16) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 1100ms var(--ease-out);
+}
+
+.win:hover::after {
+  transform: translateX(120%);
+}
+
+/* tabs: one gold capsule glides between them */
+.win-tab {
+  position: relative;
+}
+
+.win-tab[aria-selected="true"] {
+  background: transparent;
+  color: var(--ink);
+}
+
+.win-tab-glide {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: var(--gold-shine);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.6),
+    0 10px 24px -12px rgba(210, 170, 108, 0.9);
+}
+
+.win-tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* each tab's panel rises in as it is chosen */
+.win-panel {
+  animation: panel-in 520ms var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.mock-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--champagne);
+}
+
+.mock-open i {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: live-ping 2.4s var(--ease-out) infinite;
+}
+
+@keyframes live-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(210, 170, 108, 0.65);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(210, 170, 108, 0);
+  }
+}
+
+/* the headline block carries a slow sheen */
+.mock-site .hero-block {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.12),
+    0 18px 40px -26px rgba(214, 170, 108, 0.6);
+}
+
+.mock-site .hero-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(236, 215, 165, 0.18) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: block-sheen 6s var(--ease-out) 1.2s infinite;
+}
+
+@keyframes block-sheen {
+  0%,
+  45% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* menu rows: numbered, staggered in, with a gold rule on hover */
+.mock-site .menu > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 0 -10px;
+  padding: 14px 10px;
+  border-radius: 8px;
+  border-bottom: 1px dashed var(--rule-on-dark);
+  transition: background-color 260ms var(--ease-out);
+  animation: row-in 620ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 160ms);
+}
+
+.mock-site .menu > div:hover {
+  background-color: rgba(210, 170, 108, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(210, 170, 108, 0.35);
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dish-num {
+  flex: none;
+  width: 28px;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  font-variant-numeric: lining-nums;
+}
+
+.dish-body {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.dish-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--bone);
+  font-size: 0.98rem;
+}
+
+.dish-pick {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold-shine);
+  color: var(--ink);
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win-panel,
+  .win::after,
+  .win-tab-glide,
+  .mock-open i,
+  .mock-site .hero-block::after,
+  .mock-site .menu > div {
+    animation: none;
+    transition: none;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* window controls: traffic-light red, yellow and green, always lit */
+.win-dots .d-close {
+  background: #e8745a;
+  box-shadow: 0 0 10px rgba(232, 116, 90, 0.55);
+}
+
+.win-dots .d-min {
+  background: #e8c35a;
+  box-shadow: 0 0 10px rgba(232, 195, 90, 0.5);
+}
+
+.win-dots .d-max {
+  background: #8fc27a;
+  box-shadow: 0 0 10px rgba(143, 194, 122, 0.5);
+}
+
+.win:hover .d-close,
+.win:hover .d-min,
+.win:hover .d-max {
+  filter: brightness(1.12);
+}
+
+/* Packages: heading on the left and the closed book on the right; opening the book centres it */
+#packages.section {
+  padding-top: clamp(28px, 3vw, 40px);
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  transition: grid-template-columns 760ms var(--ease-out), gap 760ms var(--ease-out);
+}
+
+.packages-grid.is-open {
+  grid-template-columns: minmax(0, 0fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+.packages-intro {
+  min-width: 0;
+  transition: opacity 360ms var(--ease-out), transform 620ms var(--ease-out), visibility 0s linear 0s;
+}
+
+.packages-intro .section-head {
+  margin-bottom: 0;
+}
+
+.packages-grid.is-open .packages-intro {
+  opacity: 0;
+  transform: translateX(-32px);
+  visibility: hidden;
+  transition: opacity 360ms var(--ease-out), transform 620ms var(--ease-out), visibility 0s linear 620ms;
+}
+
+.packages-grid .price-folder {
+  min-width: 0;
+  margin-top: 0;
+  overflow: hidden;
+}
+
+/* the closed cover sits centred in its column; the open spread is centred in the full width */
+.packages-grid .pb-book {
+  margin-left: calc(50% - var(--pb-w));
+  margin-right: auto;
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1), margin-left 760ms var(--ease-out);
+}
+
+@media (max-width: 760px) {
+  .packages-grid,
+  .packages-grid.is-open {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .packages-grid.is-open .packages-intro {
+    display: none;
+  }
+
+  .packages-grid .pb-book {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packages-grid,
+  .packages-intro,
+  .packages-grid .pb-book {
+    transition: none;
+  }
+}
+

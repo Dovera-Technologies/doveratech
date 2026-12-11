@@ -1,7 +1,7 @@
 "use client";
 
 import { burst } from "../lib/burst";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 type TabId = "site" | "chat" | "reviews" | "booking";
@@ -87,7 +87,15 @@ export default function HeroShowcase() {
                   onClick={() => setTab(t.id)}
                   onKeyDown={(e) => onTabKey(e, i)}
                 >
-                  {t.label}
+                  {tab === t.id && (
+                    <motion.span
+                      layoutId="win-tab-glide"
+                      className="win-tab-glide"
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="win-tab-label">{t.label}</span>
                 </button>
               ))}
             </div>
@@ -98,10 +106,12 @@ export default function HeroShowcase() {
               id={`showcase-panel-${tab}`}
               aria-labelledby={`showcase-tab-${tab}`}
             >
-              {tab === "site" && <SiteSample />}
-              {tab === "chat" && <ChatSample />}
-              {tab === "reviews" && <ReviewSample />}
-              {tab === "booking" && <BookingSample />}
+              <div key={tab} className="win-panel">
+                {tab === "site" && <SiteSample />}
+                {tab === "chat" && <ChatSample />}
+                {tab === "reviews" && <ReviewSample />}
+                {tab === "booking" && <BookingSample />}
+              </div>
             </div>
           </div>
 
@@ -114,36 +124,41 @@ export default function HeroShowcase() {
   );
 }
 
+const dishes = [
+  { name: "Grilled trout", note: "Lemon, herbs, seasonal greens", pick: true },
+  { name: "Lentil soup", note: "House bread" },
+  { name: "Seasonal pie", note: "Ask about today's flavour" },
+];
+
 function SiteSample() {
   return (
     <div className="mock-site">
       <header>
         <span>Harbour Kitchen</span>
-        <span style={{ fontWeight: 400, fontSize: "0.9rem" }}>Book a table</span>
+        <span className="mock-open">
+          <i aria-hidden="true" />
+          Open now
+        </span>
       </header>
       <div className="hero-block">
         <strong>Lunch and dinner, six days a week.</strong>
         <span style={{ fontSize: "0.95rem" }}>Order online or call to book.</span>
       </div>
       <div className="menu">
-        <div>
-          <span>
-            Grilled trout
-            <small>Lemon, herbs, seasonal greens</small>
-          </span>
-        </div>
-        <div>
-          <span>
-            Lentil soup
-            <small>House bread</small>
-          </span>
-        </div>
-        <div>
-          <span>
-            Seasonal pie
-            <small>Ask about today&apos;s flavour</small>
-          </span>
-        </div>
+        {dishes.map((d, i) => (
+          <div key={d.name} style={{ "--i": i } as CSSProperties}>
+            <span className="dish-num" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="dish-body">
+              <span className="dish-name">
+                {d.name}
+                {d.pick ? <em className="dish-pick">Chef&apos;s pick</em> : null}
+              </span>
+              <small>{d.note}</small>
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

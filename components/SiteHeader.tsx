@@ -107,6 +107,7 @@ export default function SiteHeader() {
   }, [open]);
 
   const clickLink = (href: string) => {
+    if (href === "#packages") window.dispatchEvent(new Event("packages-nav"));
     setActive(href);
     if (lockRef.current) window.clearTimeout(lockRef.current.timer);
     // Release once the scroll has settled. If the page is already there, no scroll events fire,

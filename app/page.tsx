@@ -2,7 +2,7 @@ import { ASSET_BASE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY, WHATSA
 import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
 import HeroShowcase from "../components/HeroShowcase";
-import PricingFolder from "../components/PricingFolder";
+import PackagesShowcase from "../components/PackagesShowcase";
 import PromptBox from "../components/PromptBox";
 import Flourish from "../components/Flourish";
 import EnquiryTriage from "../components/EnquiryTriage";
@@ -375,16 +375,17 @@ export default function Home() {
 
         <section id="packages" className="section" aria-labelledby="packages-title">
           <div className="wrap">
-            <Flourish />
             <Reveal>
-              <div className="section-head">
-                <p className="eyebrow">Packages</p>
-                <h2 id="packages-title">Four packages to start from.</h2>
-                <p>Pick the package closest to your business. We confirm the details in writing before you sign.</p>
-              </div>
-              <div className="price-folder">
-                <PricingFolder tiers={tiers} />
-              </div>
+              <PackagesShowcase
+                tiers={tiers}
+                intro={
+                  <div className="section-head">
+                    <p className="eyebrow">Packages</p>
+                    <h2 id="packages-title">Four packages to start from.</h2>
+                    <p>Pick the package closest to your business. We confirm the details in writing before you sign.</p>
+                  </div>
+                }
+              />
               <ul className="sr-only">
                 {tiers.map((t) => (
                   <li key={t.name}>
