@@ -12,16 +12,21 @@ const links = [
   { href: "#questions", label: "Questions" },
 ];
 
+type Box = { x: number; y: number; w: number; h: number };
+
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [pill, setPill] = useState<Box | null>(null);
 
-  // The sliding pill sits under the link for the section in view. It moves when the
-  // page scrolls to a new section or when a link is clicked. Hovering does not move it.
   const navRef = useRef<HTMLDivElement>(null);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  // While a click scrolls the page to a section, the pill stays on that section.
+  // It is released once the scroll settles, so it never stops at sections passed on the way.
+  const lockRef = useRef<{ href: string; timer: number } | null>(null);
+  const spyRef = useRef<() => void>(() => {});
 
+  // The pill covers the link for the section in view.
   const placePill = useCallback(() => {
     const track = navRef.current;
     const current = track?.querySelector<HTMLElement>('a[aria-current="true"]');
@@ -31,7 +36,7 @@ export default function SiteHeader() {
     }
     const t = track.getBoundingClientRect();
     const r = current.getBoundingClientRect();
-    setPill({ x: r.left - t.left, w: r.width });
+    setPill({ x: r.left - t.left, y: r.top - t.top, w: r.width, h: r.height });
   }, []);
 
   useEffect(() => {
@@ -43,11 +48,52 @@ export default function SiteHeader() {
     return () => window.removeEventListener("resize", placePill);
   }, [placePill]);
 
+  // Scroll-spy by position: the last section whose top has passed the reading line.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    const sections = links
+      .map((l) => ({ href: l.href, el: document.getElementById(l.href.slice(1)) }))
+      .filter((s): s is { href: string; el: HTMLElement } => s.el !== null);
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+      if (lockRef.current) return;
+      const line = window.innerHeight * 0.4;
+      let current: string | null = null;
+      for (const s of sections) {
+        if (s.el.getBoundingClientRect().top <= line) current = s.href;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (lockRef.current) {
+        // keep the lock alive while the page is still moving
+        window.clearTimeout(lockRef.current.timer);
+        lockRef.current.timer = window.setTimeout(releaseLock, 220);
+      }
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const releaseLock = () => {
+      if (lockRef.current) {
+        window.clearTimeout(lockRef.current.timer);
+        lockRef.current = null;
+      }
+      update();
+    };
+
+    spyRef.current = update;
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      if (lockRef.current) window.clearTimeout(lockRef.current.timer);
+      lockRef.current = null;
+      spyRef.current = () => {};
+    };
   }, []);
 
   useEffect(() => {
@@ -59,29 +105,23 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Highlight the nav link for the section currently in view.
-  useEffect(() => {
-    const targets = links
-      .map((l) => document.getElementById(l.href.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
-  }, []);
-
-  const close = () => setOpen(false);
+  const clickLink = (href: string) => {
+    setActive(href);
+    if (lockRef.current) window.clearTimeout(lockRef.current.timer);
+    // Release once the scroll has settled. If the page is already there, no scroll events fire,
+    // so this timer still ends the lock.
+    const timer = window.setTimeout(() => {
+      lockRef.current = null;
+      spyRef.current();
+    }, 260);
+    lockRef.current = { href, timer };
+    setOpen(false);
+  };
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap">
-        <a className="wordmark" href={`${ASSET_BASE}/`} onClick={close}>
+        <a className="wordmark" href={`${ASSET_BASE}/`} onClick={() => setOpen(false)}>
           <img src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" width={44} height={44} />
           <span>{COMPANY_NAME}</span>
         </a>
@@ -105,17 +145,14 @@ export default function SiteHeader() {
             <span
               className={`nav-pill${pill ? " is-on" : ""}`}
               aria-hidden="true"
-              style={pill ? { transform: `translateX(${pill.x}px)`, width: pill.w } : undefined}
+              style={pill ? { transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h } : undefined}
             />
             <ul className="nav-links">
               {links.map((l) => (
                 <li key={l.href}>
                   <a
                     href={`${ASSET_BASE}/${l.href}`}
-                    onClick={() => {
-                      setActive(l.href);
-                      close();
-                    }}
+                    onClick={() => clickLink(l.href)}
                     aria-current={active === l.href ? "true" : undefined}
                   >
                     {l.label}
@@ -123,7 +160,7 @@ export default function SiteHeader() {
                 </li>
               ))}
               <li>
-                <a className="button small" href={`${ASSET_BASE}/#contact`} onClick={close}>
+                <a className="button small" href={`${ASSET_BASE}/#contact`} onClick={() => setOpen(false)}>
                   Get a free mockup
                 </a>
               </li>
