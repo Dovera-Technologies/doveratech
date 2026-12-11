@@ -191,6 +191,16 @@ ol {
   height: auto;
 }
 
+/* Desktop only: the crest sits outside the bar. Phones keep the mark inside the top bar. */
+.crest {
+  display: none;
+}
+
+/* Phones: the bar is a wrapper with no look of its own */
+.bar {
+  display: contents;
+}
+
 .nav-links {
   display: flex;
   gap: 26px;
@@ -3783,50 +3793,203 @@ section[id] {
     position: fixed;
     top: 14px;
     left: 50%;
-    width: min(1120px, calc(100% - 32px));
+    width: min(1240px, calc(100% - 32px));
     transform: translateX(-50%);
-    border: 1px solid rgba(236, 215, 165, 0.22);
-    border-radius: 999px;
-    background: rgba(31, 26, 21, 0.55);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    backdrop-filter: blur(18px) saturate(1.3);
-    box-shadow:
-      0 24px 50px -30px rgba(0, 0, 0, 0.85),
-      inset 0 1px 0 rgba(255, 236, 190, 0.08);
-    transition:
-      background-color 360ms var(--ease-out),
-      box-shadow 360ms var(--ease-out),
-      border-color 360ms var(--ease-out),
-      width 360ms var(--ease-out),
-      top 360ms var(--ease-out);
+    border: 0;
+    background: none;
+    box-shadow: none;
+    transition: top 360ms var(--ease-out);
   }
 
   .site-header .wrap {
-    min-height: 64px;
-    padding-top: 6px;
-    padding-bottom: 6px;
-    padding-left: 14px;
-    padding-right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 0;
+    max-width: none;
+    padding: 0;
   }
 
-  /* Tightens into a smaller pill once the page scrolls */
+  /* The crest stands on its own, outside the bar, with a warm halo behind it */
+  .crest {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    /* its own dark medallion, so the gold reads over light and dark sections alike */
+    background: radial-gradient(circle at 50% 30%, rgba(60, 46, 31, 0.96), rgba(20, 15, 11, 0.98) 72%);
+    border: 1px solid rgba(226, 192, 130, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 210, 0.2),
+      0 14px 30px -12px rgba(0, 0, 0, 0.8),
+      0 0 28px -6px rgba(214, 170, 108, 0.5);
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .crest::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(236, 200, 130, 0.34) 0%, rgba(214, 170, 108, 0.12) 44%, transparent 70%);
+    z-index: -1;
+    transition: opacity 420ms var(--ease-out);
+  }
+
+  .crest img {
+    width: 52px;
+    height: auto;
+    filter: drop-shadow(0 0 12px rgba(214, 170, 108, 0.35));
+  }
+
+  .crest:hover {
+    transform: scale(1.06);
+  }
+
+  .crest:hover img {
+    animation: crest-glint 1.4s var(--ease-out);
+  }
+
+  .crest:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 6px;
+    border-radius: 50%;
+  }
+
+  @keyframes crest-glint {
+    0% {
+      filter: drop-shadow(0 0 12px rgba(214, 170, 108, 0.35)) brightness(1);
+    }
+    45% {
+      filter: drop-shadow(0 0 20px rgba(240, 215, 160, 0.65)) brightness(1.35);
+    }
+    100% {
+      filter: drop-shadow(0 0 12px rgba(214, 170, 108, 0.35)) brightness(1);
+    }
+  }
+
+  /* The bar: smoked obsidian and espresso-velvet glass, champagne hairline, warm under-glow */
+  .bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 62px;
+    padding: 6px 10px 6px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 192, 130, 0.6);
+    background:
+      radial-gradient(120% 200% at 0% 0%, rgba(236, 215, 165, 0.1), transparent 55%),
+      linear-gradient(180deg, rgba(26, 20, 15, 0.84), rgba(38, 28, 20, 0.76));
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    backdrop-filter: blur(22px) saturate(1.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 210, 0.24),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+      0 18px 40px -18px rgba(0, 0, 0, 0.85),
+      0 12px 40px -12px rgba(214, 170, 108, 0.42);
+    transition:
+      box-shadow 360ms var(--ease-out),
+      background-color 360ms var(--ease-out),
+      min-height 360ms var(--ease-out);
+  }
+
+  /* Cursor light: the glass and the gold edge brighten near the pointer */
+  .bar::before,
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--lit, 0);
+    transition: opacity 320ms var(--ease-out);
+  }
+
+  .bar::before {
+    background: radial-gradient(200px circle at var(--lx, 50%) var(--ly, 50%), rgba(246, 227, 180, 0.2), transparent 70%);
+  }
+
+  .bar::after {
+    padding: 1px;
+    background: radial-gradient(170px circle at var(--lx, 50%) var(--ly, 50%), rgba(255, 240, 205, 0.95), transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* The wordmark leads the bar, in wide-tracked champagne with a slow sheen */
+  .bar .wordmark {
+    flex: none;
+    gap: 0;
+  }
+
+  .bar .wordmark img {
+    display: none;
+  }
+
+  .bar .wordmark span {
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    background: linear-gradient(100deg, #e9cd96 0%, #d2aa6c 34%, #f2dfb0 50%, #c3964f 66%, #e6c88f 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: wordmark-sheen 9s linear infinite;
+  }
+
+  @keyframes wordmark-sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  .bar .site-nav {
+    margin-left: auto;
+  }
+
+  /* the older solid header background must not show behind the floating bar */
   .site-header.is-scrolled {
     top: 8px;
-    background: rgba(20, 16, 12, 0.82);
-    border-color: rgba(236, 215, 165, 0.32);
-    box-shadow:
-      0 30px 60px -28px rgba(0, 0, 0, 0.9),
-      inset 0 1px 0 rgba(255, 236, 190, 0.1);
+    background: none;
+    border-bottom-color: transparent;
+    box-shadow: none;
   }
 
-  .site-header.is-scrolled .wrap {
+  .site-header.is-scrolled .bar {
     min-height: 54px;
-    padding-top: 3px;
-    padding-bottom: 3px;
+    background: linear-gradient(180deg, rgba(22, 17, 13, 0.92), rgba(32, 24, 17, 0.88));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 210, 0.16),
+      0 22px 44px -20px rgba(0, 0, 0, 0.9),
+      0 12px 40px -12px rgba(214, 170, 108, 0.3);
   }
 
-  .site-header.is-scrolled .wordmark img {
-    width: 34px;
+  .site-header.is-scrolled .crest {
+    width: 64px;
+    height: 64px;
+  }
+
+  .site-header.is-scrolled .crest img {
+    width: 44px;
+  }
+
+  .hero {
+    padding-top: clamp(118px, 10vw, 140px);
   }
 
   .hero {
@@ -3974,5 +4137,38 @@ section[id] {
   .nav-links .button {
     padding-left: 12px;
     padding-right: 12px;
+  }
+}
+
+/* Header CTA: brushed 24k gold over liquid bronze, inside the bar */
+@media (min-width: 861px) {
+  .nav-links a.button,
+  .nav-links a.button:hover {
+    color: #1d150e;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255, 240, 210, 0.08) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #f0d9a4 0%, #cf9f57 46%, #9a6a2c 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 230, 0.6),
+      0 10px 24px -12px rgba(214, 170, 108, 0.8);
+  }
+
+  .nav-links a.button:hover {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255, 240, 210, 0.08) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #f6e2b0 0%, #d9aa62 46%, #a4743a 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crest,
+  .crest img,
+  .crest::before,
+  .bar,
+  .bar::before,
+  .bar::after,
+  .bar .wordmark span {
+    transition: none;
+    animation: none;
   }
 }
