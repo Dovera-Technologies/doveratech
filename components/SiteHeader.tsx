@@ -32,6 +32,25 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const [active, setActive] = useState<string | null>(null);
+
+  // Highlight the nav link for the section currently in view.
+  useEffect(() => {
+    const targets = links
+      .map((l) => document.getElementById(l.href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
@@ -39,7 +58,7 @@ export default function SiteHeader() {
       className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
     >
       <div className="wrap">
-        <a className="wordmark" href="#top" onClick={close}>
+        <a className="wordmark" href={`${ASSET_BASE}/`} onClick={close}>
           <img src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" width={44} height={44} />
           <span>{COMPANY_NAME}</span>
         </a>
@@ -62,13 +81,17 @@ export default function SiteHeader() {
           <ul className="nav-links">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={close}>
+                <a
+                  href={`${ASSET_BASE}/${l.href}`}
+                  onClick={close}
+                  aria-current={active === l.href ? "true" : undefined}
+                >
                   {l.label}
                 </a>
               </li>
             ))}
             <li>
-              <a className="button small" href="#contact" onClick={close}>
+              <a className="button small" href={`${ASSET_BASE}/#contact`} onClick={close}>
                 Get a free mockup
               </a>
             </li>

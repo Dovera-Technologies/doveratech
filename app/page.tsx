@@ -1,4 +1,4 @@
-import { ASSET_BASE, CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_NUMBER, COMPANY_NAME } from "../lib/site";
+import { ASSET_BASE, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY, WHATSAPP_NUMBER, COMPANY_NAME } from "../lib/site";
 import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
 import HeroShowcase from "../components/HeroShowcase";
@@ -7,6 +7,8 @@ import PromptBox from "../components/PromptBox";
 import Flourish from "../components/Flourish";
 import EnquiryTriage from "../components/EnquiryTriage";
 import OrbitTimeline from "../components/OrbitTimeline";
+import SiteFooter from "../components/SiteFooter";
+import AiVisibility from "../components/AiVisibility";
 
 const orbitSteps = [
   {
@@ -79,6 +81,7 @@ const tiers = [
 ];
 
 const addOns = [
+  { name: "AI assistant visibility (ChatGPT and similar)", price: "Quoted", text: "Makes your business facts easy for AI assistants and search to read: structured data, clear service and hours pages, and matching listings. No placement in any AI answer is guaranteed." },
   { name: "Social media post templates", price: "$1,200", text: "12 branded post templates for two platforms, with a brand kit." },
   { name: "SEO optimization", price: "$3,000", text: "Page titles, descriptions, schema, mobile speed, and Search Console setup." },
   { name: "Online business setup", price: "$900", text: "Bing, Yelp, Apple Maps, Facebook and other directories, up to five listings." },
@@ -395,6 +398,9 @@ export default function Home() {
                 ))}
               </ul>
               <PromptBox />
+              <div className="aiv-wrap">
+                <AiVisibility />
+              </div>
               <p className="ai-foot">
                 AI features use third-party services that carry their own monthly costs. We confirm the exact costs
                 in writing before any work starts.
@@ -495,7 +501,7 @@ export default function Home() {
               <div className="contact-head">
                 <p className="eyebrow">Contact us</p>
                 <h2 id="cta-title">Talk to us about your site.</h2>
-                <p>Email, call or message us on WhatsApp.</p>
+                <p>Email us or call the office.</p>
               </div>
             </Reveal>
             <Reveal>
@@ -508,50 +514,28 @@ export default function Home() {
                   </a>
                 </article>
                 <article className="contact-card">
-                  <p className="contact-kicker">Phone</p>
-                  <p className="contact-value">Speak to us directly.</p>
+                  <p className="contact-kicker">Office phone</p>
+                  <p className="contact-value">{CONTACT_PHONE_DISPLAY}</p>
                   <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>
                     Call us
                   </a>
                 </article>
-                <article className="contact-card">
-                  <p className="contact-kicker">WhatsApp</p>
-                  <p className="contact-value">Send us a message.</p>
-                  <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
-                </article>
+                {WHATSAPP_NUMBER ? (
+                  <article className="contact-card">
+                    <p className="contact-kicker">WhatsApp</p>
+                    <p className="contact-value">Send us a message.</p>
+                    <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                      WhatsApp
+                    </a>
+                  </article>
+                ) : null}
               </div>
             </Reveal>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="wrap">
-          <span className="footer-brand">
-            <img src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" width={32} height={32} />
-            <span>{COMPANY_NAME}</span>
-          </span>
-          <nav aria-label="Footer">
-            <ul className="footer-links">
-              <li>
-                <a href="#pricing">Pricing</a>
-              </li>
-              <li>
-                <a href="#add-ons">Add-ons</a>
-              </li>
-              <li>
-                <a href="#questions">Questions</a>
-              </li>
-              <li>
-                <a href="#contact">Contact</a>
-              </li>
-            </ul>
-          </nav>
-          <span>© 2026 {COMPANY_NAME}. Ontario, Canada.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

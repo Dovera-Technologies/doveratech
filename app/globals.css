@@ -2703,12 +2703,26 @@ section[id] {
   font-size: 0.86rem;
 }
 
+/* Fixed height, sized to the tallest sample, so the demo never pushes the page below it. */
 .triage-feed {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  height: 640px;
+  overflow: hidden;
+}
+
+.triage-feed > .triage-item {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  .triage-feed {
+    height: 760px;
+  }
 }
 
 .triage-item {
@@ -3135,4 +3149,311 @@ section[id] {
   .orb-core-wave {
     opacity: 0;
   }
+}
+
+/* ---------------------------------------------------------------
+   Batch: AI visibility self-check, interaction polish, nav state
+   --------------------------------------------------------------- */
+
+.aiv-wrap {
+  margin-top: 56px;
+}
+
+.aiv {
+  padding: 36px;
+  border: 1px solid var(--rule-on-dark);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(214, 180, 110, 0.10), transparent 60%),
+    var(--panel);
+  box-shadow: 0 40px 70px -48px rgba(0, 0, 0, 0.8);
+}
+
+.aiv-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.aiv-head > div:first-child {
+  max-width: 620px;
+}
+
+.aiv-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.aiv h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+
+.aiv-lede {
+  margin: 0;
+  color: var(--muted-on-dark);
+}
+
+.aiv-score {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+  min-width: 150px;
+}
+
+.aiv-num {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--champagne);
+  font-variant-numeric: tabular-nums;
+}
+
+.aiv-num small {
+  font-size: 1.1rem;
+  color: var(--muted-on-dark);
+}
+
+.aiv-bar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(214, 180, 110, 0.14);
+  overflow: hidden;
+}
+
+.aiv-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--gold-shine);
+  transition: width 420ms var(--ease-out);
+}
+
+.aiv-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aiv-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 18px;
+  border: 1px solid var(--rule-on-dark);
+  border-radius: 12px;
+  color: var(--bone);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease-out), background 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.aiv-item:hover {
+  border-color: rgba(214, 180, 110, 0.6);
+  transform: translateY(-1px);
+}
+
+.aiv-item:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.aiv-item input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.aiv-box {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1.5px solid rgba(214, 180, 110, 0.7);
+  border-radius: 6px;
+  transition: background 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.aiv-box::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--espresso);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 260ms var(--ease-out);
+}
+
+.aiv-item.is-on {
+  border-color: rgba(214, 180, 110, 0.7);
+  background: rgba(214, 180, 110, 0.07);
+}
+
+.aiv-item.is-on .aiv-box {
+  background: var(--gold-shine);
+  border-color: var(--gold);
+}
+
+.aiv-item.is-on .aiv-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.aiv-verdict {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-on-dark);
+  color: var(--champagne);
+  font-size: 1rem;
+  min-height: 3em;
+}
+
+@media (max-width: 720px) {
+  .aiv {
+    padding: 26px 20px;
+  }
+
+  .aiv-score {
+    justify-items: start;
+  }
+
+  .aiv-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact: two cards when WhatsApp is hidden, three when it is set */
+.contact-cards {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.contact-card {
+  transition: transform 260ms var(--ease-out), border-color 260ms var(--ease-out);
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(214, 180, 110, 0.6);
+}
+
+/* Add-ons: a gold rule grows under each row on hover */
+.addon-row {
+  position: relative;
+}
+
+.addon-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 380ms var(--ease-out);
+}
+
+.addon-row:hover::after {
+  transform: scaleX(1);
+}
+
+.addon-row {
+  transition: padding 260ms var(--ease-out);
+}
+
+.addon-row:hover {
+  padding-left: 8px;
+}
+
+/* Nav: underline follows the section in view */
+.nav-links a[aria-current="true"] {
+  color: var(--bone);
+  background-size: 100% 1.5px;
+}
+
+.nav-links a.button[aria-current="true"] {
+  background-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiv-item,
+  .aiv-box,
+  .aiv-box::after,
+  .aiv-bar > span,
+  .contact-card,
+  .addon-row,
+  .addon-row::after {
+    transition: none;
+  }
+
+  .aiv-item:hover,
+  .contact-card:hover,
+  .addon-row:hover {
+    transform: none;
+    padding-left: 0;
+  }
+}
+
+/* Terms and conditions page */
+.legal {
+  padding: 140px 0 96px;
+}
+
+.legal-wrap {
+  max-width: 760px;
+}
+
+.legal h1 {
+  margin: 14px 0 18px;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+}
+
+.legal-lede {
+  margin: 0 0 40px;
+  color: var(--muted-on-dark);
+  font-size: 1.05rem;
+}
+
+.legal-defs,
+.legal-section {
+  padding: 26px 0;
+  border-top: 1px solid var(--rule-on-dark);
+}
+
+.legal h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.legal p {
+  margin: 0 0 12px;
+  color: var(--muted-on-dark);
+  line-height: 1.7;
+}
+
+.legal a {
+  color: var(--champagne);
+}
+
+.legal-foot {
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule-on-dark);
 }

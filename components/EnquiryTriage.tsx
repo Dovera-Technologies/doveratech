@@ -84,7 +84,7 @@ export default function EnquiryTriage() {
         <span>Incoming enquiries</span>
         <span className="ai-tag">Scripted sample</span>
       </div>
-      <ul className="triage-feed">
+      <ul className="triage-feed" aria-live="off">
         {history.map((h, i) => (
           <li key={"done-" + i} className="triage-item done">
             <p className="triage-from">{h.from}</p>
