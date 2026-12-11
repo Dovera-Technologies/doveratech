@@ -25,9 +25,9 @@ const orbitSteps = [
   },
   {
     title: "Agreement",
-    summary: "We agree the scope in writing. Your written quote confirms the final price before you sign.",
+    summary: "We agree the scope in writing, and you sign off before any build starts.",
     you: "Choose a package and sign the quote.",
-    we: "Write up the scope, the pages and the price, and send them for your signature.",
+    we: "Write up the scope and the pages, and send them for your signature.",
   },
   {
     title: "Build",
@@ -52,28 +52,24 @@ const orbitSteps = [
 const tiers = [
   {
     name: "Starter",
-    price: "$6,000",
     text: "One to five pages, mobile design, a contact form, and Google Business Profile setup.",
     fit: "Trades and small shops getting online for the first time.",
     includes: ["One to five pages", "Mobile-friendly design", "Contact form", "Google Business Profile setup"],
   },
   {
     name: "Growth",
-    price: "$9,000",
     text: "Starter plus online ordering or a quote or booking form, local search work, and three months of edits.",
     fit: "Single-location restaurants and cafes.",
     includes: ["Everything in Starter", "Online ordering, or a quote or booking form", "Local search work", "Three months of edits"],
   },
   {
     name: "Pro",
-    price: "$12,500",
     text: "Growth plus AI phone answering setup, custom copy, and analytics.",
     fit: "Busy restaurants and multi-crew trades.",
     includes: ["Everything in Growth", "AI phone answering setup", "Custom copy", "Analytics setup"],
   },
   {
     name: "Premium",
-    price: "$25,000",
     text: "Pro plus custom integrations and setup for more than one location.",
     fit: "Larger and multi-location businesses.",
     includes: ["Everything in Pro", "Custom integrations", "Setup for more than one location"],
@@ -81,21 +77,22 @@ const tiers = [
 ];
 
 const addOns = [
-  { name: "AI assistant visibility (ChatGPT and similar)", price: "Quoted", text: "Makes your business facts easy for AI assistants and search to read: structured data, clear service and hours pages, and matching listings. No placement in any AI answer is guaranteed." },
-  { name: "Social media post templates", price: "$1,200", text: "12 branded post templates for two platforms, with a brand kit." },
-  { name: "SEO optimization", price: "$3,000", text: "Page titles, descriptions, schema, mobile speed, and Search Console setup." },
-  { name: "Online business setup", price: "$900", text: "Bing, Yelp, Apple Maps, Facebook and other directories, up to five listings." },
-  { name: "AI phone receptionist setup", price: "$5,000", text: "Answers the calls you miss. Monthly service from $199." },
-  { name: "Photography and video package", price: "$1,750", text: "Six social posts: four photo and two video." },
-  { name: "UX and UI improvements", price: "$1,200", text: "An audit of your current site, plus up to three layout and navigation fixes." },
-  { name: "Colour scheme", price: "$500", text: "A palette, accessibility contrast checks, and a one-page colour sheet." },
-  { name: "New logo", price: "$1,500", text: "Concepts, two revision rounds, and final vector and PNG files." },
-  { name: "Copywriting", price: "$400", text: "Up to five pages, then $100 per extra page. We often tidy your own text." },
-  { name: "Online ordering setup", price: "$1,500", text: "A free or flat-fee ordering tool, your menu uploaded, payments connected, and test orders." },
-  { name: "Digital or print-ready menu", price: "$600", text: "Web and print layout, a print-ready PDF, and a QR code." },
-  { name: "Review requests", price: "$400", text: "Automated requests for Google reviews, with reply templates. Monthly from $99." },
-  { name: "Owner training", price: "$350", text: "A one-hour session, a recording, and a one-page guide." },
-  { name: "Extra pages", price: "$100", text: "Per page, beyond what your package includes." },
+  { name: "AI assistant visibility (ChatGPT and similar)", text: "Makes your business facts easy for AI assistants and search to read: structured data, clear service and hours pages, and matching listings. No placement in any AI answer is guaranteed." },
+  { name: "CRM setup", text: "A simple customer list for your business. Every enquiry, quote and booking lands in one place, with follow-up reminders and a history for each contact." },
+  { name: "Social media post templates", text: "12 branded post templates for two platforms, with a brand kit." },
+  { name: "SEO optimization", text: "Page titles, descriptions, schema, mobile speed, and Search Console setup." },
+  { name: "Online business setup", text: "Bing, Yelp, Apple Maps, Facebook and other directories, up to five listings." },
+  { name: "AI phone receptionist setup", text: "Answers the calls you miss, so fewer calls go unanswered." },
+  { name: "Photography and video package", text: "Six social posts: four photo and two video." },
+  { name: "UX and UI improvements", text: "An audit of your current site, plus up to three layout and navigation fixes." },
+  { name: "Colour scheme", text: "A palette, accessibility contrast checks, and a one-page colour sheet." },
+  { name: "New logo", text: "Concepts, two revision rounds, and final vector and PNG files." },
+  { name: "Copywriting", text: "Up to five pages. We often tidy your own text." },
+  { name: "Online ordering setup", text: "A free or flat-fee ordering tool, your menu uploaded, payments connected, and test orders." },
+  { name: "Digital or print-ready menu", text: "Web and print layout, a print-ready PDF, and a QR code." },
+  { name: "Review requests", text: "Automated requests for Google reviews, with reply templates." },
+  { name: "Owner training", text: "A one-hour session, a recording, and a one-page guide." },
+  { name: "Extra pages", text: "Per page, beyond what your package includes." },
 ];
 
 const reasons = [
@@ -122,7 +119,7 @@ const team = [
     initials: "SA",
     name: "Sayeed A.",
     role: "Director and project manager",
-    text: "Runs projects, pricing and contracts.",
+    text: "Runs projects and contracts.",
   },
   {
     initials: "VL",
@@ -183,32 +180,32 @@ const faqs = [
 const aiFeatures = [
   {
     title: "AI receptionist",
-    tag: "Add-on: $5,000 setup",
+    tag: "Calls",
     text: "Answers the calls you miss and sends the caller the information they asked for, such as hours, the menu or a booking link.",
   },
   {
     title: "Website assistant",
-    tag: "Quoted per project",
+    tag: "Chat",
     text: "A chat on your site that answers questions about hours, the menu, parking and bookings, using your own information.",
   },
   {
     title: "Booking requests",
-    tag: "Quoted per project",
+    tag: "Bookings",
     text: "Requests for a table, a quote or an appointment go to your inbox and calendar, and the guest gets a confirmation.",
   },
   {
     title: "Review replies",
-    tag: "Quoted per project",
+    tag: "Reviews",
     text: "Drafts a reply to each new review in your voice. You approve every reply before it is posted.",
   },
   {
     title: "Online ordering",
-    tag: "Add-on: $1,500",
+    tag: "Ordering",
     text: "Orders from your menu with payments connected, sent to the kitchen or to your inbox.",
   },
   {
     title: "Menu and copy drafts",
-    tag: "Add-on: copywriting, $400",
+    tag: "Copy",
     text: "Drafts menu descriptions, service pages and quote-request wording for you to edit. You keep the final say.",
   },
 ];
@@ -237,8 +234,8 @@ export default function Home() {
                 <a className="button" href="#contact">
                   Get a free mockup
                 </a>
-                <a className="button ghost" href="#pricing">
-                  See pricing
+                <a className="button ghost" href="#packages">
+                  See packages
                 </a>
               </div>
             </div>
@@ -334,13 +331,11 @@ export default function Home() {
                 <p className="eyebrow">AI features</p>
                 <h2 id="ai-title">Things we can add so customers get answers, not voicemail.</h2>
                 <p>
-                  Each one can be added to your site. Some are priced as add-ons, others are quoted with your
-                  package.
-                </p>
+                  Each one can be added to your site with the package you choose.</p>
               </div>
               <ul className="ai-grid" data-stagger>
                 {aiFeatures.map((f) => (
-                  <li key={f.title} data-tilt data-spot>
+                  <li key={f.title} data-tilt>
                     <span className="ai-tag">{f.tag}</span>
                     <h3>{f.title}</h3>
                     <p>{f.text}</p>
@@ -352,8 +347,7 @@ export default function Home() {
                 <AiVisibility />
               </div>
               <p className="ai-foot">
-                AI features use third-party services that carry their own monthly costs. We confirm the exact costs
-                in writing before any work starts.
+                AI features use third-party services that carry their own fees. We confirm those in writing before any work starts.
               </p>
               <div className="actions" style={{ marginTop: 28 }}>
                 <a className="button" href="#contact">
@@ -379,14 +373,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="pricing" className="section" aria-labelledby="pricing-title">
+        <section id="packages" className="section" aria-labelledby="packages-title">
           <div className="wrap">
             <Flourish />
             <Reveal>
               <div className="section-head">
-                <p className="eyebrow">Pricing</p>
-                <h2 id="pricing-title">Four packages, one-time price.</h2>
-                <p>Prices are in Canadian dollars, plus HST. Your quote confirms the final price before you sign.</p>
+                <p className="eyebrow">Packages</p>
+                <h2 id="packages-title">Four packages to start from.</h2>
+                <p>Pick the package closest to your business. We confirm the details in writing before you sign.</p>
               </div>
               <div className="price-folder">
                 <PricingFolder tiers={tiers} />
@@ -394,7 +388,7 @@ export default function Home() {
               <ul className="sr-only">
                 {tiers.map((t) => (
                   <li key={t.name}>
-                    {t.name}: {t.price}. {t.text} Best for {t.fit}
+                    {t.name}. {t.text} Best for {t.fit}
                   </li>
                 ))}
               </ul>
@@ -412,11 +406,11 @@ export default function Home() {
               <div className="section-head">
                 <p className="eyebrow">Add-ons</p>
                 <h2 id="addons-title">More than the site, when you want it.</h2>
-                <p>Add-ons are priced on their own and quoted with your package.</p>
+                <p>Add them to any package, when you want them.</p>
               </div>
               <ul className="addon-grid" data-stagger>
                 {addOns.map((a, i) => (
-                  <li key={a.name} className={`addon-card${a.name.startsWith("AI assistant") ? " is-featured" : ""}`} data-tilt data-spot>
+                  <li key={a.name} className={`addon-card${a.name.startsWith("AI assistant") ? " is-featured" : ""}`} data-tilt>
                     <div className="addon-top">
                       <span className="addon-num" aria-hidden="true">
                         {String(i + 1).padStart(2, "0")}
@@ -425,7 +419,6 @@ export default function Home() {
                     </div>
                     <h3>{a.name}</h3>
                     <p>{a.text}</p>
-                    <p className="addon-cost">{a.price}</p>
                   </li>
                 ))}
               </ul>
@@ -500,39 +493,43 @@ export default function Home() {
 
         <section id="contact" className="cta" aria-labelledby="cta-title">
           <div className="wrap">
-            <Flourish />
             <Reveal>
-              <div className="contact-head">
-                <p className="eyebrow">Contact us</p>
-                <h2 id="cta-title">Talk to us about your site.</h2>
-                <p>Email us or call the office.</p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="contact-cards" data-stagger>
-                <article className="contact-card" data-tilt data-spot>
-                  <p className="contact-kicker">Email</p>
-                  <p className="contact-value">{CONTACT_EMAIL}</p>
-                  <a className="button" href={`mailto:${CONTACT_EMAIL}`}>
-                    Email us
-                  </a>
-                </article>
-                <article className="contact-card" data-tilt data-spot>
-                  <p className="contact-kicker">Office phone</p>
-                  <p className="contact-value">{CONTACT_PHONE_DISPLAY}</p>
-                  <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>
-                    Call us
-                  </a>
-                </article>
-                {WHATSAPP_NUMBER ? (
-                  <article className="contact-card" data-tilt data-spot>
-                    <p className="contact-kicker">WhatsApp</p>
-                    <p className="contact-value">Send us a message.</p>
-                    <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-                      WhatsApp
+              <div className="contact-panel">
+                <div>
+                  <p className="eyebrow">Contact us</p>
+                  <h2 id="cta-title">Talk to us about your site.</h2>
+                </div>
+                <ul className="contact-list">
+                  <li>
+                    <div>
+                      <p className="contact-kicker">Email</p>
+                      <p className="contact-value">{CONTACT_EMAIL}</p>
+                    </div>
+                    <a className="button" href={`mailto:${CONTACT_EMAIL}`}>
+                      Email us
                     </a>
-                  </article>
-                ) : null}
+                  </li>
+                  <li>
+                    <div>
+                      <p className="contact-kicker">Office phone</p>
+                      <p className="contact-value">{CONTACT_PHONE_DISPLAY}</p>
+                    </div>
+                    <a className="button ghost" href={`tel:${CONTACT_PHONE}`}>
+                      Call us
+                    </a>
+                  </li>
+                  {WHATSAPP_NUMBER ? (
+                    <li>
+                      <div>
+                        <p className="contact-kicker">WhatsApp</p>
+                        <p className="contact-value">Send us a message.</p>
+                      </div>
+                      <a className="button ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+                        WhatsApp
+                      </a>
+                    </li>
+                  ) : null}
+                </ul>
               </div>
             </Reveal>
           </div>

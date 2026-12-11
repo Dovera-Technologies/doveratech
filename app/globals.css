@@ -1081,8 +1081,8 @@ ol {
 }
 
 .pb-book {
-  --pb-w: min(38vw, 470px);
-  --pb-h: clamp(600px, 80svh, 700px);
+  --pb-w: min(40vw, 500px);
+  --pb-h: clamp(640px, 82svh, 740px);
   --pb-spine: var(--pb-w);
   --pb-shift: calc(var(--pb-w) * -0.5);
   position: relative;
@@ -1237,7 +1237,11 @@ ol {
 }
 
 .pb-cell {
-  padding: 14px 0 12px;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 0 20px;
   border-top: 1px solid rgba(168, 118, 42, 0.32);
 }
 
@@ -1268,7 +1272,7 @@ ol {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
-  font-size: calc(var(--pb-w) * 0.068);
+  font-size: calc(var(--pb-w) * 0.078);
   line-height: 1.05;
 }
 
@@ -1283,8 +1287,8 @@ ol {
 }
 
 .pb-text {
-  margin: 6px 0 0;
-  font-size: calc(var(--pb-w) * 0.031);
+  margin: 10px 0 0;
+  font-size: calc(var(--pb-w) * 0.034);
   line-height: 1.5;
   color: #3f3323;
   text-wrap: pretty;
@@ -1719,6 +1723,10 @@ ol {
 
   .pb-page-m .pb-cell:first-of-type {
     border-top: 0;
+  }
+
+  .pb-page-m .pb-cell {
+    flex: none;
   }
 
   .pb-scene {
@@ -2625,59 +2633,6 @@ section[id] {
   height: auto;
 }
 
-/* Contact: three cards */
-.contact-head {
-  display: grid;
-  gap: 14px;
-  max-width: 62ch;
-}
-
-.contact-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  width: 100%;
-}
-
-.contact-card {
-  display: grid;
-  align-content: start;
-  gap: 16px;
-  padding: 30px 28px;
-  border: 1px solid rgba(214, 180, 110, 0.35);
-  border-radius: 14px;
-  background: linear-gradient(180deg, #2a221a, #211b14);
-  box-shadow: inset 0 1px 0 rgba(255, 230, 180, 0.05);
-}
-
-.contact-kicker {
-  margin: 0;
-  color: var(--gold);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.contact-value {
-  margin: 0;
-  color: var(--bone);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.7rem;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.contact-card .button {
-  justify-self: start;
-  margin-top: 6px;
-}
-
-@media (max-width: 860px) {
-  .contact-cards {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* AI in action: triage demo */
 .live-grid {
   display: grid;
@@ -2838,10 +2793,6 @@ section[id] {
 .cta .wrap {
   grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
-}
-
-.contact-head {
-  justify-self: start;
 }
 
 /* Orbit timeline: six stages of a project on a gold orbit, with the picked stage's card beside it */
@@ -3338,19 +3289,6 @@ section[id] {
   }
 }
 
-/* Contact: two cards when WhatsApp is hidden, three when it is set */
-.contact-cards {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
-.contact-card {
-  transition: transform 260ms var(--ease-out), border-color 260ms var(--ease-out);
-}
-
-.contact-card:hover {
-  border-color: rgba(214, 180, 110, 0.6);
-}
-
 /* Add-ons: a gold rule grows under each row on hover */
 .addon-row {
   position: relative;
@@ -3396,14 +3334,12 @@ section[id] {
   .aiv-box,
   .aiv-box::after,
   .aiv-bar > span,
-  .contact-card,
   .addon-row,
   .addon-row::after {
     transition: none;
   }
 
   .aiv-item:hover,
-  .contact-card:hover,
   .addon-row:hover {
     transform: none;
     padding-left: 0;
@@ -3461,7 +3397,7 @@ section[id] {
 .addon-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3471,8 +3407,8 @@ section[id] {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 28px 26px 24px;
+  gap: 16px;
+  padding: 40px 36px 36px;
   border: 1px solid rgba(214, 180, 110, 0.32);
   border-radius: 18px;
   background:
@@ -3551,17 +3487,6 @@ section[id] {
   color: var(--muted-on-dark);
   font-size: 0.95rem;
   line-height: 1.6;
-}
-
-.addon-cost {
-  margin-top: auto !important;
-  padding-top: 16px;
-  border-top: 1px solid rgba(214, 180, 110, 0.22);
-  color: var(--champagne) !important;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.35rem !important;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 /* The featured card carries a stronger gold edge */
@@ -3728,27 +3653,6 @@ section[id] {
   }
 }
 
-/* ---- Cursor spotlight ---- */
-.spot-light {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 500ms var(--ease-out);
-  background: radial-gradient(
-    440px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(236, 215, 165, 0.11),
-    rgba(236, 215, 165, 0.03) 40%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-}
-
-.spot-light.is-on {
-  opacity: 1;
-}
-
 /* ---- Tilt cards with glare ---- */
 [data-tilt] {
   position: relative;
@@ -3767,27 +3671,6 @@ section[id] {
   mix-blend-mode: soft-light;
   pointer-events: none;
   z-index: 4;
-}
-
-/* ---- Gold edge glow that follows the cursor ---- */
-[data-spot]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    240px circle at var(--sp-x, -999px) var(--sp-y, -999px),
-    rgba(255, 236, 190, 0.95),
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: var(--glow, 0);
-  transition: opacity 280ms var(--ease-out);
-  pointer-events: none;
-  z-index: 5;
 }
 
 /* ---- Staggered reveals (only when JavaScript is running) ---- */
@@ -3928,5 +3811,87 @@ section[id] {
 
   .hero {
     padding-top: clamp(118px, 10vw, 140px);
+  }
+}
+
+/* Contact: one compact panel */
+.cta {
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid rgba(214, 180, 110, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2a221a, #211b14);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 180, 0.05);
+}
+
+.contact-panel h2 {
+  margin: 10px 0 0;
+  max-width: 16ch;
+}
+
+.contact-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(214, 180, 110, 0.2);
+}
+
+.contact-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.contact-list li:last-child {
+  padding-bottom: 0;
+}
+
+.contact-panel .contact-kicker {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contact-panel .contact-value {
+  margin: 6px 0 0;
+  max-width: none;
+  color: var(--bone);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.contact-list .button {
+  flex: none;
+}
+
+@media (max-width: 860px) {
+  .contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-list li {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

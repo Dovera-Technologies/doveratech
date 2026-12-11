@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ASSET_BASE, COMPANY_NAME } from "../lib/site";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#ai", label: "AI features" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#packages", label: "Packages" },
   { href: "#add-ons", label: "Add-ons" },
   { href: "#why-us", label: "Why us" },
   { href: "#questions", label: "Questions" },
@@ -15,6 +15,33 @@ const links = [
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+
+  // The sliding pill sits under the link for the section in view. It moves when the
+  // page scrolls to a new section or when a link is clicked. Hovering does not move it.
+  const navRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+
+  const placePill = useCallback(() => {
+    const track = navRef.current;
+    const current = track?.querySelector<HTMLElement>('a[aria-current="true"]');
+    if (!track || !current) {
+      setPill(null);
+      return;
+    }
+    const t = track.getBoundingClientRect();
+    const r = current.getBoundingClientRect();
+    setPill({ x: r.left - t.left, w: r.width });
+  }, []);
+
+  useEffect(() => {
+    placePill();
+  }, [active, placePill]);
+
+  useEffect(() => {
+    window.addEventListener("resize", placePill);
+    return () => window.removeEventListener("resize", placePill);
+  }, [placePill]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -31,23 +58,6 @@ export default function SiteHeader() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-
-  const [active, setActive] = useState<string | null>(null);
-
-  // Sliding pill: follows the hovered or focused link, and returns to the current section.
-  const navRef = useRef<HTMLDivElement>(null);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
-  const placePill = (a: HTMLElement | null) => {
-    const ul = navRef.current;
-    if (!ul || !a) return setPill(null);
-    const u = ul.getBoundingClientRect();
-    const r = a.getBoundingClientRect();
-    setPill({ x: r.left - u.left, w: r.width });
-  };
-  const resetPill = () => {
-    const current = navRef.current?.querySelector<HTMLElement>('a[aria-current="true"]') ?? null;
-    placePill(current);
-  };
 
   // Highlight the nav link for the section currently in view.
   useEffect(() => {
@@ -69,9 +79,7 @@ export default function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header
-      className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
-    >
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap">
         <a className="wordmark" href={`${ASSET_BASE}/`} onClick={close}>
           <img src={`${ASSET_BASE}/brand/dovera-mark.png`} alt="" width={44} height={44} />
@@ -93,33 +101,33 @@ export default function SiteHeader() {
         </button>
 
         <nav id="site-nav" className="site-nav" aria-label="Main">
-          <div className="nav-track" ref={navRef} onMouseLeave={resetPill}>
+          <div className="nav-track" ref={navRef}>
             <span
               className={`nav-pill${pill ? " is-on" : ""}`}
               aria-hidden="true"
               style={pill ? { transform: `translateX(${pill.x}px)`, width: pill.w } : undefined}
             />
-          <ul className="nav-links">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={`${ASSET_BASE}/${l.href}`}
-                  onClick={close}
-                  onMouseEnter={(e) => placePill(e.currentTarget)}
-                  onFocus={(e) => placePill(e.currentTarget)}
-                  onBlur={resetPill}
-                  aria-current={active === l.href ? "true" : undefined}
-                >
-                  {l.label}
+            <ul className="nav-links">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={`${ASSET_BASE}/${l.href}`}
+                    onClick={() => {
+                      setActive(l.href);
+                      close();
+                    }}
+                    aria-current={active === l.href ? "true" : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a className="button small" href={`${ASSET_BASE}/#contact`} onClick={close}>
+                  Get a free mockup
                 </a>
               </li>
-            ))}
-            <li>
-              <a className="button small" href={`${ASSET_BASE}/#contact`} onClick={close}>
-                Get a free mockup
-              </a>
-            </li>
-          </ul>
+            </ul>
           </div>
         </nav>
       </div>

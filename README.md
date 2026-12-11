@@ -1,6 +1,6 @@
 # Dôvera Technologies website
 
-Marketing site for Dôvera Technologies. It is a static Next.js site: a single home page with the services, process, pricing and contact sections.
+Marketing site for Dôvera Technologies. It is a static Next.js site: a single home page with the services, process, packages and contact sections.
 
 ## Stack
 
@@ -52,7 +52,7 @@ public/brand/
 ## Editing content
 
 - **Contact details** live in `lib/site.ts`: `CONTACT_EMAIL`, `CONTACT_PHONE` and `WHATSAPP_NUMBER`. They are placeholders until the business details are confirmed, so replace them before launch.
-- **Page copy and sections** are in `app/page.tsx`. Pricing tiers are passed into `PricingFolder`, and the process stages are the `orbitSteps` list.
+- **Page copy and sections** are in `app/page.tsx`. Package tiers are passed into `PricingFolder`, and the process stages are the `orbitSteps` list.
 - **Colours and spacing** are CSS custom properties on `:root` in `app/globals.css`. Change them there rather than in individual components.
 
 ## Assets in a subfolder

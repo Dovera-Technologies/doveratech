@@ -12,7 +12,7 @@ export default function SiteFooter() {
         <nav aria-label="Footer">
           <ul className="footer-links">
             <li>
-              <a href={`${ASSET_BASE}/#pricing`}>Pricing</a>
+              <a href={`${ASSET_BASE}/#packages`}>Packages</a>
             </li>
             <li>
               <a href={`${ASSET_BASE}/#add-ons`}>Add-ons</a>

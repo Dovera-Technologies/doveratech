@@ -131,21 +131,18 @@ function SiteSample() {
             Grilled trout
             <small>Lemon, herbs, seasonal greens</small>
           </span>
-          <span>$24</span>
         </div>
         <div>
           <span>
             Lentil soup
             <small>House bread</small>
           </span>
-          <span>$11</span>
         </div>
         <div>
           <span>
             Seasonal pie
             <small>Ask about today&apos;s flavour</small>
           </span>
-          <span>$9</span>
         </div>
       </div>
     </div>
@@ -167,8 +164,8 @@ function assistantReply(question: string): string {
   if (/gluten|vegan|allerg|diet/.test(q)) {
     return "The grilled trout and the seasonal greens are gluten-free. Tell me about any allergies and I'll pass them to the kitchen.";
   }
-  if (/menu|price|cost|how much/.test(q)) {
-    return "Grilled trout is $24, lentil soup is $11 and the seasonal pie is $9.";
+  if (/menu|dish|food|eat/.test(q)) {
+    return "The menu has grilled trout, lentil soup and a seasonal pie. Ask about any of them, or about allergies.";
   }
   return "Good question. I'll pass it to the team and they'll reply by email. Can I take your name?";
 }

@@ -5,7 +5,6 @@ import { ASSET_BASE } from "../lib/site"
 
 export type PriceTier = {
   name: string
-  price: string
   text: string
   fit: string
   includes: string[]
@@ -25,9 +24,8 @@ const DUST = [
   { x: 12, y: 44, d: 5 },
 ]
 
-const TITLE = "Price list"
-const SUBTITLE = "Four packages, one-time"
-const LINE = "CAD, plus HST"
+const TITLE = "Packages"
+const SUBTITLE = "Four packages to start from"
 
 function Tier({ tier, index }: { tier: PriceTier; index: number }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -36,7 +34,6 @@ function Tier({ tier, index }: { tier: PriceTier; index: number }) {
       <p className="pb-kicker">Tier {String(index + 1).padStart(2, "0")}</p>
       <div className="pb-row">
         <h3 className="pb-name">{tier.name}</h3>
-        <p className="pb-price">{tier.price}</p>
       </div>
       <p className="pb-text">{tier.text}</p>
       <button type="button" className="pb-more" onClick={() => dialog.current?.showModal()}>
@@ -52,7 +49,6 @@ function Tier({ tier, index }: { tier: PriceTier; index: number }) {
       >
         <div className="pf-dialog-in">
           <p className="pf-dialog-kicker">{tier.name}</p>
-          <p className="pf-dialog-price">{tier.price}</p>
           <p className="pf-dialog-text">{tier.text}</p>
           <p className="pf-dialog-fit">
             <span>Best for</span>
@@ -63,7 +59,7 @@ function Tier({ tier, index }: { tier: PriceTier; index: number }) {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className="pf-dialog-note">Your written quote confirms the final price before you sign.</p>
+          <p className="pf-dialog-note">We confirm the details in writing before you sign.</p>
           <button type="button" className="button ghost small" onClick={() => dialog.current?.close()}>
             Close
           </button>
@@ -112,7 +108,7 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
     list.map((t, i) => <Tier key={t.name} tier={t} index={offset + i} />)
 
   return (
-    <section className={"pb-scene" + (open ? " pb-open" : "")} aria-label="Price list">
+    <section className={"pb-scene" + (open ? " pb-open" : "")} aria-label="Packages">
       <div className="pb-dust" aria-hidden="true">
         {DUST.map((p, i) => (
           <i key={i} style={{ left: p.x + "%", top: p.y + "%", "--d": p.d } as CSSProperties} />
@@ -129,7 +125,6 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
               <header className="pb-head">
                 <p className="pb-head-title">{TITLE}</p>
                 <p className="pb-head-sub">{SUBTITLE}</p>
-                <p className="pb-head-meta">{LINE}</p>
               </header>
               {spread(left, 0)}
             </div>
@@ -150,7 +145,6 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
               <header className="pb-head">
                 <p className="pb-head-title">{TITLE}</p>
                 <p className="pb-head-sub">{SUBTITLE}</p>
-                <p className="pb-head-meta">{LINE}</p>
               </header>
               {spread(tiers, 0)}
             </div>
@@ -199,7 +193,6 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
                 <p className="pb-title">{TITLE}</p>
                 <span className="pb-rule" aria-hidden="true" />
                 <p className="pb-sub">{SUBTITLE}</p>
-                <p className="pb-line">{LINE}</p>
               </div>
 
               <p className="pb-foot">Deposit to start</p>
@@ -215,7 +208,7 @@ export default function PricingFolder({ tiers }: { tiers: PriceTier[] }) {
       <div className="pb-controls">
         <button type="button" className="pb-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           <i aria-hidden="true" />
-          {open ? "Close price list" : "Open price list"}
+          {open ? "Close packages" : "Open packages"}
         </button>
       </div>
     </section>
