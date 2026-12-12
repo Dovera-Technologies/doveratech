@@ -4768,6 +4768,32 @@ section[id] {
 
 .pay-checkout {
   margin-top: 0;
+  padding: clamp(20px, 2.6vw, 28px);
+  border-radius: 16px;
+  border: 1px solid rgba(214, 180, 110, 0.3);
+  background: linear-gradient(180deg, #2a221a, #211b14);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+.pay-element {
+  min-height: 160px;
+}
+
+.pay-submit {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.pay-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.pay-note {
+  margin: 14px 0 0;
+  color: var(--muted-on-dark);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 .pay-empty {

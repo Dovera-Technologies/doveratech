@@ -1,6 +1,6 @@
-// Creates an embedded Stripe Checkout session. The browser sends only ids (and optionally a custom
-// amount). The server looks up prices in lib/payment-items.json, so a visitor can't choose a price
-// except through the custom amount field.
+// Creates a Stripe PaymentIntent for the selection. The browser sends only ids (and optionally a
+// custom amount). The server looks up prices in lib/payment-items.json, so a visitor can't choose a
+// price except through the custom amount field.
 const catalog = require("../lib/payment-items.json");
 
 const MIN_CENTS = 50; // Stripe's minimum charge for CAD
@@ -59,26 +59,21 @@ module.exports = async function handler(req, res) {
   }
 
   const addonNames = addons.map((a) => a.name).join(", ");
-  const productDescription = addonNames
+  const fullDescription = addonNames
     ? `${pkg.name} package with: ${addonNames}`.slice(0, 500)
     : `${pkg.name} package`;
 
-  const origin = req.headers.origin || `https://${req.headers.host}`;
   const form = new URLSearchParams();
-  form.append("ui_mode", "embedded_page");
-  form.append("mode", "payment");
-  form.append("return_url", `${origin}/payments/complete?session_id={CHECKOUT_SESSION_ID}`);
-  form.append("line_items[0][quantity]", "1");
-  form.append("line_items[0][price_data][currency]", "cad");
-  form.append("line_items[0][price_data][unit_amount]", String(amountCents));
-  form.append("line_items[0][price_data][product_data][name]", description);
-  form.append("line_items[0][price_data][product_data][description]", productDescription);
+  form.append("amount", String(amountCents));
+  form.append("currency", "cad");
+  form.append("automatic_payment_methods[enabled]", "true");
+  form.append("description", `${description}: ${fullDescription}`.slice(0, 500));
   form.append("metadata[package]", pkg.id);
   form.append("metadata[addons]", addons.map((a) => a.id).join(",").slice(0, 500));
   form.append("metadata[custom_amount]", body.customAmountCents != null ? "yes" : "no");
 
   try {
-    const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    const r = await fetch("https://api.stripe.com/v1/payment_intents", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${secret}`,
@@ -90,14 +85,14 @@ module.exports = async function handler(req, res) {
     if (!r.ok || !data.client_secret) {
       // Logged to the Vercel function logs. Stripe's messages never include the key.
       const e = data.error || {};
-      console.error("Stripe checkout session failed", {
+      console.error("Stripe payment intent failed", {
         status: r.status,
         type: e.type,
         code: e.code,
         param: e.param,
         message: e.message,
       });
-      return res.status(502).json({ error: "Could not start checkout." });
+      return res.status(502).json({ error: "Could not start payment." });
     }
     return res.status(200).json({ clientSecret: data.client_secret });
   } catch (err) {
