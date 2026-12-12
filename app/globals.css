@@ -4568,3 +4568,62 @@ section[id] {
   }
 }
 
+/* Payments page: options on the dark ground, Stripe's checkout mounted below */
+.pay-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.pay-option {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 180, 110, 0.3);
+  background: linear-gradient(180deg, #2a221a, #211b14);
+  color: var(--bone);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.pay-option:hover,
+.pay-option:focus-visible {
+  border-color: rgba(214, 180, 110, 0.7);
+}
+
+.pay-option.is-on {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(214, 180, 110, 0.4);
+}
+
+.pay-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.pay-desc {
+  color: var(--muted-on-dark);
+  font-size: 0.92rem;
+}
+
+.pay-amount {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+.pay-checkout {
+  margin-top: 28px;
+}
+
+.pay-error,
+.pay-empty {
+  margin-top: 24px;
+  color: var(--muted-on-dark);
+}

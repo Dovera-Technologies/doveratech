@@ -9,6 +9,7 @@ const links = [
   { href: "#packages", label: "Packages" },
   { href: "#add-ons", label: "Add-ons" },
   { href: "#why-us", label: "Why us" },
+  { href: "payments", label: "Payments" },
   { href: "#questions", label: "FAQ" },
 ];
 

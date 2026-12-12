@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@stripe/stripe-js": "^10.5.0",
     "framer-motion": "^15.0.2",
     "next": "^15.5.29",
     "react": "^19.3.1",
