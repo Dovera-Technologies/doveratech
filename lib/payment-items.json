@@ -3,12 +3,12 @@
     "id": "website-deposit",
     "name": "Website package deposit",
     "description": "Deposit to start your website package.",
-    "amountCents": 0
+    "amountCents": 100
   },
   {
     "id": "custom-software-deposit",
     "name": "Custom software deposit",
     "description": "Deposit to start a custom software project.",
-    "amountCents": 0
+    "amountCents": 100
   }
 ]
