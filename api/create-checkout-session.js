@@ -29,7 +29,7 @@ module.exports = async function handler(req, res) {
 
   const origin = req.headers.origin || `https://${req.headers.host}`;
   const form = new URLSearchParams();
-  form.append("ui_mode", "embedded");
+  form.append("ui_mode", "embedded_page");
   form.append("mode", "payment");
   form.append("return_url", `${origin}/payments/complete?session_id={CHECKOUT_SESSION_ID}`);
   form.append("line_items[0][quantity]", "1");
