@@ -4635,7 +4635,13 @@ section[id] {
 }
 
 .pay-sum-item.is-package {
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(214, 180, 110, 0.25);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.7rem);
   font-weight: 600;
+  line-height: 1.15;
   color: var(--gold);
 }
 
@@ -4643,10 +4649,12 @@ section[id] {
   color: var(--gold);
 }
 
+.pay-tick,
 .pay-tick-gap {
   display: inline-block;
   flex: none;
-  width: 1em;
+  width: 1rem;
+  text-align: center;
 }
 
 .pay-back {
