@@ -4584,7 +4584,12 @@ section[id] {
 
 @media (min-width: 900px) {
   .pay-grid[data-mode="pay"] {
-    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  }
+
+  /* Give the payment form most of the page once the visitor is paying. */
+  .legal-wrap:has(.pay-grid[data-mode="pay"]) {
+    max-width: 1080px;
   }
 }
 
