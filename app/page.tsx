@@ -485,7 +485,7 @@ export default function Home() {
           <div className="wrap">
             <Reveal>
               <div className="contact-panel">
-                <div>
+                <div className="contact-intro">
                   <img
                     className="contact-logo"
                     src={`${ASSET_BASE}/brand/dovera-lockup.png`}
@@ -493,8 +493,7 @@ export default function Home() {
                     width={512}
                     height={576}
                   />
-                  <p className="eyebrow">Contact us</p>
-                  <h2 id="cta-title">Talk to us about your site.</h2>
+                  <h2 id="cta-title">Contact us</h2>
                 </div>
                 <ul className="contact-list">
                   <li>

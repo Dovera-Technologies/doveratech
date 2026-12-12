@@ -4001,11 +4001,32 @@ section[id] {
   padding: clamp(24px, 3vw, 40px) 0 clamp(64px, 8vw, 96px);
 }
 
+/* Left column: the lockup as the anchor, then one serif heading over a gold hairline */
+.contact-intro {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+}
+
 .contact-logo {
   display: block;
-  width: clamp(72px, 7vw, 96px);
+  width: clamp(104px, 10vw, 136px);
   height: auto;
-  margin-bottom: 22px;
+  margin-bottom: clamp(28px, 3vw, 40px);
+}
+
+.contact-intro h2 {
+  margin: 0;
+  max-width: none;
+  padding-top: clamp(20px, 2.2vw, 28px);
+  border-top: 1px solid rgba(214, 180, 110, 0.45);
+  width: 100%;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3.2rem, 5vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--bone);
 }
 
 .contact-panel {
