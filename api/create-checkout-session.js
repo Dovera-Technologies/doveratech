@@ -51,10 +51,20 @@ module.exports = async function handler(req, res) {
     });
     const data = await r.json();
     if (!r.ok || !data.client_secret) {
+      // Logged to the Vercel function logs. Stripe's messages never include the key.
+      const e = data.error || {};
+      console.error("Stripe checkout session failed", {
+        status: r.status,
+        type: e.type,
+        code: e.code,
+        param: e.param,
+        message: e.message,
+      });
       return res.status(502).json({ error: "Could not start checkout." });
     }
     return res.status(200).json({ clientSecret: data.client_secret });
-  } catch {
+  } catch (err) {
+    console.error("Could not reach Stripe", err && err.message);
     return res.status(502).json({ error: "Could not reach the payment service." });
   }
 };
