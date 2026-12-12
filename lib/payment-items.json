@@ -1,14 +1,24 @@
-[
-  {
-    "id": "website-deposit",
-    "name": "Website package deposit",
-    "description": "Deposit to start your website package.",
-    "amountCents": 100
-  },
-  {
-    "id": "custom-software-deposit",
-    "name": "Custom software deposit",
-    "description": "Deposit to start a custom software project.",
-    "amountCents": 100
-  }
-]
+{
+  "packages": [
+    { "id": "starter", "name": "Starter", "amountCents": 600000, "depositPercent": 50 },
+    { "id": "growth", "name": "Growth", "amountCents": 900000, "depositPercent": 50 },
+    { "id": "pro", "name": "Pro", "amountCents": 1250000, "depositPercent": 40 },
+    { "id": "premium", "name": "Premium", "amountCents": 2500000, "depositPercent": 40 }
+  ],
+  "addons": [
+    { "id": "social-templates", "name": "Social media templates", "amountCents": 120000 },
+    { "id": "seo", "name": "SEO optimization", "amountCents": 300000, "tiers": ["starter"] },
+    { "id": "online-listings", "name": "Online business setup", "amountCents": 90000 },
+    { "id": "receptionist", "name": "Receptionist set up", "amountCents": 500000, "tiers": ["starter", "growth"] },
+    { "id": "automated-text", "name": "Phone set up for automated text", "amountCents": 120000 },
+    { "id": "photo-video", "name": "Photography and videography package", "amountCents": 175000 },
+    { "id": "ux-ui", "name": "UX/UI improvements", "amountCents": 120000 },
+    { "id": "color-scheme", "name": "Colour scheme creation", "amountCents": 50000 },
+    { "id": "new-logo", "name": "New logo", "amountCents": 150000 },
+    { "id": "copywriting", "name": "Copywriting", "amountCents": 40000, "tiers": ["starter", "growth"] },
+    { "id": "online-ordering", "name": "Online ordering setup", "amountCents": 150000, "tiers": ["starter"] },
+    { "id": "digital-menu", "name": "Digital or print-ready menu", "amountCents": 60000 },
+    { "id": "review-requests", "name": "Review requests", "amountCents": 40000 },
+    { "id": "owner-training", "name": "Owner training", "amountCents": 35000 }
+  ]
+}

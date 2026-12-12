@@ -1,6 +1,14 @@
-// Creates an embedded Stripe Checkout session. Amounts come from lib/payment-items.json on the
-// server, so the browser can only ask for an item by id and never chooses the price.
-const items = require("../lib/payment-items.json");
+// Creates an embedded Stripe Checkout session. The browser sends only ids (and optionally a custom
+// amount). The server looks up prices in lib/payment-items.json, so a visitor can't choose a price
+// except through the custom amount field.
+const catalog = require("../lib/payment-items.json");
+
+const MIN_CENTS = 50; // Stripe's minimum charge for CAD
+const MAX_CENTS = 99999999; // Stripe's maximum charge for CAD
+
+function bad(res, message) {
+  return res.status(400).json({ error: message });
+}
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -22,10 +30,38 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const item = items.find((i) => i.id === body.itemId && i.amountCents > 0);
-  if (!item) {
-    return res.status(400).json({ error: "Unknown payment item." });
+  const pkg = catalog.packages.find((p) => p.id === body.packageId);
+  if (!pkg) return bad(res, "Choose a package.");
+
+  const requested = Array.isArray(body.addonIds) ? [...new Set(body.addonIds)] : [];
+  const addons = [];
+  for (const id of requested) {
+    const addon = catalog.addons.find((a) => a.id === id);
+    if (!addon || (addon.tiers && !addon.tiers.includes(pkg.id))) {
+      return bad(res, "One of the add-ons is not available for this package.");
+    }
+    addons.push(addon);
   }
+
+  // Deposit to start: a share of the one-time total, per the payment plan.
+  const total = pkg.amountCents + addons.reduce((sum, a) => sum + a.amountCents, 0);
+  const deposit = Math.round((total * pkg.depositPercent) / 100);
+
+  let amountCents = deposit;
+  let description = `${pkg.name} package deposit`;
+  if (body.customAmountCents !== undefined && body.customAmountCents !== null) {
+    const custom = Number(body.customAmountCents);
+    if (!Number.isInteger(custom) || custom < MIN_CENTS || custom > MAX_CENTS) {
+      return bad(res, "Enter an amount between $0.50 and $999,999.99.");
+    }
+    amountCents = custom;
+    description = "Custom payment";
+  }
+
+  const addonNames = addons.map((a) => a.name).join(", ");
+  const productDescription = addonNames
+    ? `${pkg.name} package with: ${addonNames}`.slice(0, 500)
+    : `${pkg.name} package`;
 
   const origin = req.headers.origin || `https://${req.headers.host}`;
   const form = new URLSearchParams();
@@ -34,11 +70,12 @@ module.exports = async function handler(req, res) {
   form.append("return_url", `${origin}/payments/complete?session_id={CHECKOUT_SESSION_ID}`);
   form.append("line_items[0][quantity]", "1");
   form.append("line_items[0][price_data][currency]", "cad");
-  form.append("line_items[0][price_data][unit_amount]", String(item.amountCents));
-  form.append("line_items[0][price_data][product_data][name]", item.name);
-  if (item.description) {
-    form.append("line_items[0][price_data][product_data][description]", item.description);
-  }
+  form.append("line_items[0][price_data][unit_amount]", String(amountCents));
+  form.append("line_items[0][price_data][product_data][name]", description);
+  form.append("line_items[0][price_data][product_data][description]", productDescription);
+  form.append("metadata[package]", pkg.id);
+  form.append("metadata[addons]", addons.map((a) => a.id).join(",").slice(0, 500));
+  form.append("metadata[custom_amount]", body.customAmountCents != null ? "yes" : "no");
 
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {

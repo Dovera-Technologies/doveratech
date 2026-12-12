@@ -3,14 +3,19 @@
 import { useEffect, useRef, useState } from "react"
 import { loadStripe, type StripeEmbeddedCheckout } from "@stripe/stripe-js"
 
-export type PaymentItem = { id: string; name: string; description?: string; amountCents: number }
+export type CheckoutPayload = {
+  packageId: string
+  addonIds: string[]
+  customAmountCents?: number
+}
 
 const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? ""
 
-/* Mounts Stripe's embedded checkout for one item. The server creates the session and sets the price. */
-export default function PaymentCheckout({ item }: { item: PaymentItem }) {
+/* Mounts Stripe's embedded checkout for one selection. The server works out the price. */
+export default function PaymentCheckout({ payload }: { payload: CheckoutPayload }) {
   const mountRef = useRef<HTMLDivElement>(null)
   const [error, setError] = useState("")
+  const payKey = JSON.stringify(payload)
 
   useEffect(() => {
     if (!PUBLISHABLE_KEY) {
@@ -29,7 +34,7 @@ export default function PaymentCheckout({ item }: { item: PaymentItem }) {
           const r = await fetch("/api/create-checkout-session", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ itemId: item.id }),
+            body: payKey,
           })
           const data = await r.json()
           if (!r.ok) throw new Error(data.error || "Could not start checkout.")
@@ -49,7 +54,7 @@ export default function PaymentCheckout({ item }: { item: PaymentItem }) {
       cancelled = true
       checkout?.destroy()
     }
-  }, [item.id])
+  }, [payKey])
 
   return (
     <div className="pay-checkout">
