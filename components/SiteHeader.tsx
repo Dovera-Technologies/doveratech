@@ -9,7 +9,7 @@ const links = [
   { href: "#packages", label: "Packages" },
   { href: "#add-ons", label: "Add-ons" },
   { href: "#why-us", label: "Why us" },
-  { href: "#questions", label: "Questions" },
+  { href: "#questions", label: "FAQ" },
 ];
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -181,7 +181,7 @@ export default function SiteHeader() {
                 ))}
                 <li>
                   <a className="button small" href={`${ASSET_BASE}/#contact`} onClick={() => setOpen(false)}>
-                    Get a free mockup
+                    Get a mockup
                   </a>
                 </li>
               </ul>

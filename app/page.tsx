@@ -230,7 +230,7 @@ export default function Home() {
               </p>
               <div className="actions">
                 <a className="button" href="#contact">
-                  Get a free mockup
+                  Get a mockup
                 </a>
                 <a className="button ghost" href="#packages">
                   See packages
@@ -382,10 +382,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="fine">
-                You pay a deposit to start and the rest at launch. Ongoing care and monthly services are quoted
-                separately.
-              </p>
             </Reveal>
           </div>
         </section>
@@ -466,7 +462,7 @@ export default function Home() {
           <div className="wrap">
             <Reveal>
               <div className="section-head">
-                <p className="eyebrow">Questions</p>
+                <p className="eyebrow">FAQ</p>
                 <h2 id="faq-title">Good questions, short answers.</h2>
               </div>
               <div className="faq" data-stagger>

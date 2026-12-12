@@ -209,7 +209,6 @@ export default function PricingFolder({
                 <p className="pb-sub">{SUBTITLE}</p>
               </div>
 
-              <p className="pb-foot">Deposit to start</p>
               <span className="pb-hinge" aria-hidden="true" />
             </div>
             <div className="pb-face pb-back" aria-hidden="true">

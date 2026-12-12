@@ -18,7 +18,7 @@ export default function SiteFooter() {
               <a href={`${ASSET_BASE}/#add-ons`}>Add-ons</a>
             </li>
             <li>
-              <a href={`${ASSET_BASE}/#questions`}>Questions</a>
+              <a href={`${ASSET_BASE}/#questions`}>FAQ</a>
             </li>
             <li>
               <a href={`${ASSET_BASE}/#contact`}>Contact</a>
