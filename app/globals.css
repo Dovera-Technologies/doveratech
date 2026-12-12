@@ -4004,7 +4004,8 @@ section[id] {
 /* Left column: the lockup as the anchor, then one serif heading over a gold hairline */
 .contact-intro {
   display: grid;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   gap: 0;
 }
 
@@ -4021,6 +4022,7 @@ section[id] {
   padding-top: clamp(20px, 2.2vw, 28px);
   border-top: 1px solid rgba(214, 180, 110, 0.45);
   width: 100%;
+  text-align: center;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 500;
   font-size: clamp(3.2rem, 5vw, 4.6rem);
