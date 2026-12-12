@@ -2125,7 +2125,6 @@ ol {
 .cta {
   color: var(--bone);
   padding: var(--space-section) 0;
-  border-top: 1px solid var(--rule-on-dark);
 }
 
 .cta-actions {
@@ -3997,9 +3996,16 @@ section[id] {
   }
 }
 
-/* Contact: one compact panel */
+/* Contact: one compact panel, pulled up under the questions */
 .cta {
-  padding: clamp(64px, 8vw, 96px) 0;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(64px, 8vw, 96px);
+}
+
+.contact-logo {
+  display: block;
+  width: clamp(72px, 7vw, 96px);
+  height: auto;
+  margin-bottom: 22px;
 }
 
 .contact-panel {

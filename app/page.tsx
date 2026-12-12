@@ -3,12 +3,10 @@ import SiteHeader from "../components/SiteHeader";
 import Reveal from "../components/Reveal";
 import HeroShowcase from "../components/HeroShowcase";
 import PackagesShowcase from "../components/PackagesShowcase";
-import PromptBox from "../components/PromptBox";
 import Flourish from "../components/Flourish";
 import EnquiryTriage from "../components/EnquiryTriage";
 import OrbitTimeline from "../components/OrbitTimeline";
 import SiteFooter from "../components/SiteFooter";
-import AiVisibility from "../components/AiVisibility";
 
 const orbitSteps = [
   {
@@ -342,18 +340,9 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <PromptBox />
-              <div className="aiv-wrap">
-                <AiVisibility />
-              </div>
               <p className="ai-foot">
                 AI features use third-party services that carry their own fees. We confirm those in writing before any work starts.
               </p>
-              <div className="actions" style={{ marginTop: 28 }}>
-                <a className="button" href="#contact">
-                  Get a free mockup
-                </a>
-              </div>
             </Reveal>
           </div>
         </section>
@@ -497,6 +486,13 @@ export default function Home() {
             <Reveal>
               <div className="contact-panel">
                 <div>
+                  <img
+                    className="contact-logo"
+                    src={`${ASSET_BASE}/brand/dovera-lockup.png`}
+                    alt="Dôvera Technologies"
+                    width={512}
+                    height={576}
+                  />
                   <p className="eyebrow">Contact us</p>
                   <h2 id="cta-title">Talk to us about your site.</h2>
                 </div>
