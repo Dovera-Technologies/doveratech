@@ -1203,6 +1203,43 @@ ol {
   z-index: 4;
 }
 
+/* Desktop: the two white pages turn on the spine, like paper flipping open and shut.
+   Closed, each page is edge-on at the spine; opening swings the right page out first,
+   then the left. Closing reverses them as the cover comes down. */
+.pb-pages {
+  transform-style: preserve-3d;
+  z-index: 2;
+  /* closing: the pages stay above the cover until they have turned back, then drop below it */
+  transition: z-index 0s linear 0.7s;
+}
+
+.pb-open .pb-pages {
+  z-index: 4;
+  transition: z-index 0s linear 0s;
+}
+
+.pb-page-r {
+  transform-origin: 0 50%;
+  transform: rotateY(88deg);
+  transition: transform 0.7s var(--ease-out), opacity 0.25s ease, visibility 0s linear 0.3s;
+}
+
+.pb-page-l {
+  transform-origin: 100% 50%;
+  transform: rotateY(-88deg);
+  transition: transform 0.7s var(--ease-out), opacity 0.25s ease, visibility 0s linear 0.3s;
+}
+
+.pb-open .pb-page-r {
+  transform: rotateY(0deg);
+  transition: transform 1s cubic-bezier(0.45, 0, 0.2, 1) 0.5s, opacity 0.5s ease 0.5s, visibility 0s;
+}
+
+.pb-open .pb-page-l {
+  transform: rotateY(0deg);
+  transition: transform 1s cubic-bezier(0.45, 0, 0.2, 1) 0.95s, opacity 0.5s ease 0.95s, visibility 0s;
+}
+
 .pb-head {
   min-height: 116px;
   margin-bottom: 4px;
@@ -1764,6 +1801,13 @@ ol {
 
   .pb-open .pb-cell {
     animation: none;
+  }
+
+  .pb-page-l,
+  .pb-page-r,
+  .pb-open .pb-page-l,
+  .pb-open .pb-page-r {
+    transition: none;
   }
 }
 
