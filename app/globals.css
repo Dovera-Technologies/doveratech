@@ -39,13 +39,13 @@
   --ivory: #f7f2e8;
 
   --ground-dark: var(--espresso);
-  --ground-light: var(--ivory);
+  --ground-light: #dcc6a0;
   --ink: var(--espresso);
   --bone: var(--ivory);
   --muted-on-dark: var(--champagne);
   --muted-on-light: #5e4e36;
   --rule-on-dark: #4d4134;
-  --rule-on-light: #d8cba9;
+  --rule-on-light: #bfa27a;
   --signal: var(--gold);
   --panel: #2a231c;
 
