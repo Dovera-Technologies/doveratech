@@ -4643,6 +4643,12 @@ section[id] {
   color: var(--gold);
 }
 
+.pay-tick-gap {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+}
+
 .pay-back {
   margin-top: 14px;
   padding: 0;
