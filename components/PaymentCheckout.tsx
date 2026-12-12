@@ -1,13 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { loadStripe } from "@stripe/stripe-js"
-
-// The parts of Stripe.js's embedded checkout that we use (the npm types here do not list them).
-type EmbeddedCheckout = { mount: (el: HTMLElement) => void; destroy: () => void }
-type StripeEmbedded = {
-  initEmbeddedCheckout: (opts: { fetchClientSecret: () => Promise<string> }) => Promise<EmbeddedCheckout>
-}
+import { loadStripe, type StripeEmbeddedCheckout } from "@stripe/stripe-js"
 
 export type PaymentItem = { id: string; name: string; description?: string; amountCents: number }
 
@@ -25,12 +19,12 @@ export default function PaymentCheckout({ item }: { item: PaymentItem }) {
     }
     setError("")
     let cancelled = false
-    let checkout: EmbeddedCheckout | null = null
+    let checkout: StripeEmbeddedCheckout | null = null
 
     ;(async () => {
-      const stripe = (await loadStripe(PUBLISHABLE_KEY)) as unknown as StripeEmbedded | null
+      const stripe = await loadStripe(PUBLISHABLE_KEY)
       if (!stripe || cancelled) return
-      checkout = await stripe.initEmbeddedCheckout({
+      checkout = await stripe.createEmbeddedCheckoutPage({
         fetchClientSecret: async () => {
           const r = await fetch("/api/create-checkout-session", {
             method: "POST",
